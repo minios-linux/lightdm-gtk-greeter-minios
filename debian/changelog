@@ -1,0 +1,5 @@
+lightdm-gtk-greeter (1.1.2-1) UNRELEASED; urgency=low
+
+  * Initial release.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Thu, 28 Jul 2011 22:39:44 +0200

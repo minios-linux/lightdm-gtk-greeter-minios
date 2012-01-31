@@ -1,0 +1,32 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: lightdm-gtk-greeter\n"
+"Report-Msgid-Bugs-To: lightdm-gtk-greeter@packages.debian.org\n"
+"POT-Creation-Date: 2012-01-14 15:11+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Type: select
+#. Description
+#: ../lightdm-gtk-greeter.templates:2001
+msgid "Default LightDM greeter"
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../lightdm-gtk-greeter.templates:2001
+msgid ""
+"LightDM can use multiple greeter fitting more or less with various Desktop "
+"environments. Select the one which fits best with your install."
+msgstr ""
