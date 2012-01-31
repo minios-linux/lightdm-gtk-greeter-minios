@@ -1,2 +1,2 @@
-01_fix-makefile-dso-linking.patch
+01_fix-configure-dso-linking.patch
 04_default-gtk-greeter-config.patch
