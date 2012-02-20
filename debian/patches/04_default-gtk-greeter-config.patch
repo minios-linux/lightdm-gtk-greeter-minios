@@ -6,6 +6,9 @@ Especially:
 * use background from desktop-base
 * force the use of default GTK+ 3 theme (Adwaita)
 * use some hinting
+
+Forwarded: not-needed
+
 Index: lightdm-gtk-greeter-1.1.1/data/lightdm-gtk-greeter.conf
 ===================================================================
 --- lightdm-gtk-greeter-1.1.1.orig/data/lightdm-gtk-greeter.conf	2011-11-29 05:14:02.000000000 +0100
