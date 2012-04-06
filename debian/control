@@ -7,8 +7,8 @@ Uploaders: Evgeni Golov <evgeni@debian.org>,
  Simon Huggins <huggie@earth.li>          
 Build-Depends: debhelper (>= 9), pkg-config, libgtk-3-dev, 
   liblightdm-gobject-dev (>= 1.1.0), intltool
-Standards-Version: 3.9.2
-Homepage: https://launchpad.net/lightdm
+Standards-Version: 3.9.3
+Homepage: https://launchpad.net/lightdm-gtk-greeter
 Vcs-Svn: svn://svn.debian.org/pkg-xfce/goodies/trunk/lightdm-gtk-greeter
 Vcs-Browser: http://svn.debian.org/wsvn/pkg-xfce/goodies/trunk/lightdm-gtk-greeter
 
