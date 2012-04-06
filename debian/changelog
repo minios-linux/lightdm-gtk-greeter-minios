@@ -1,5 +1,5 @@
-lightdm-gtk-greeter (1.1.5-1) UNRELEASED; urgency=low
+lightdm-gtk-greeter (1.1.5-1) experimental; urgency=low
 
   * Initial release.
 
- -- Yves-Alexis Perez <corsac@debian.org>  Thu, 28 Jul 2011 22:39:44 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Fri, 06 Apr 2012 21:42:53 +0200
