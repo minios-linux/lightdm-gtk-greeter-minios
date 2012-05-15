@@ -5,6 +5,8 @@ lightdm-gtk-greeter (1.1.5-2) UNRELEASED; urgency=low
       an authentication process.
   * debian/rules:
     - build with --parallel.
+  * debian/lightdm-gtk-greeter.lintian-overrides added, add override for
+    hardening checks and missing manpages.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Tue, 15 May 2012 21:13:50 +0200
 
