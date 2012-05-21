@@ -1,6 +1,8 @@
 lightdm-gtk-greeter (1.1.6-1) UNRELEASED; urgency=low
 
   * New upstream release.
+  * debian/patches:
+    - 01_fix-cancel-authentication dropped, included upstream.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Mon, 21 May 2012 21:11:13 +0200
 
