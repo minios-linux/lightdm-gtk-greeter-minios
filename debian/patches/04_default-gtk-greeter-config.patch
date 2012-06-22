@@ -18,7 +18,7 @@ Index: lightdm-gtk-greeter-1.1.1/data/lightdm-gtk-greeter.conf
  #
  [greeter]
 -#background=
-+background=/usr/share/images/desktop-base/desktop-background
++background=/usr/share/images/desktop-base/login-background.svg
  #show-language-selector=false
 -#theme-name=
 +theme-name=Adwaita
