@@ -9,24 +9,24 @@ Especially:
 
 Forwarded: not-needed
 
-Index: lightdm-gtk-greeter-1.1.1/data/lightdm-gtk-greeter.conf
-===================================================================
---- lightdm-gtk-greeter-1.1.1.orig/data/lightdm-gtk-greeter.conf	2011-11-29 05:14:02.000000000 +0100
-+++ lightdm-gtk-greeter-1.1.1/data/lightdm-gtk-greeter.conf	2012-01-14 15:04:49.258807325 +0100
-@@ -9,11 +9,11 @@
- # xft-rgba = Type of subpixel antialiasing (none, rgb, bgr, vrgb or vbgr)
+--- a/data/lightdm-gtk-greeter.conf
++++ b/data/lightdm-gtk-greeter.conf
+@@ -12,12 +12,12 @@
  #
  [greeter]
+ #logo=
 -#background=
-+background=/usr/share/images/desktop-base/login-background.svg
- #show-language-selector=false
 -#theme-name=
++background=/usr/share/images/desktop-base/login-background.svg
 +theme-name=Adwaita
+ #icon-theme-name=
  #font-name=
 -#xft-antialias=
 +xft-antialias=true
  #xft-dpi=
 -#xft-hintstyle=
 -#xft-rgba=
+-#show-language-selector=
 +xft-hintstyle=hintfull
 +xft-rgba=rgb
++show-language-selector=true
