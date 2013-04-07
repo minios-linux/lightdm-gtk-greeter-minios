@@ -11,10 +11,10 @@ Forwarded: not-needed
 
 --- a/data/lightdm-gtk-greeter.conf
 +++ b/data/lightdm-gtk-greeter.conf
-@@ -12,12 +12,12 @@
+@@ -11,13 +11,13 @@
+ # show-indicators = semi-colon ";" separated list of allowed indicator modules (e.g. indicator-sound.so)
  #
  [greeter]
- #logo=
 -#background=
 -#theme-name=
 +background=/usr/share/images/desktop-base/login-background.svg
@@ -30,3 +30,4 @@ Forwarded: not-needed
 +xft-hintstyle=hintfull
 +xft-rgba=rgb
 +show-language-selector=true
+ #show-indicators=
