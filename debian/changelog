@@ -3,6 +3,8 @@ lightdm-gtk-greeter (1.6.0-1) UNRELEASED; urgency=low
   * New upstream release.
   * debian/control:
     - update standards version to 3.9.4.
+  * debian/patches:
+    - 04_default-gtk-greeter-config refresh for new upstream.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Mon, 03 Jun 2013 22:00:16 +0200
 

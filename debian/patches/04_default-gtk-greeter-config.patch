@@ -11,8 +11,8 @@ Forwarded: not-needed
 
 --- a/data/lightdm-gtk-greeter.conf
 +++ b/data/lightdm-gtk-greeter.conf
-@@ -11,13 +11,13 @@
- # show-indicators = semi-colon ";" separated list of allowed indicator modules (e.g. indicator-sound.so)
+@@ -14,15 +14,15 @@
+ # keyboard = command to launch on-screen keyboard
  #
  [greeter]
 -#background=
@@ -31,3 +31,5 @@ Forwarded: not-needed
 +xft-rgba=rgb
 +show-language-selector=true
  #show-indicators=
+ #show-clock=
+ #clock-format=
