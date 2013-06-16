@@ -27,7 +27,7 @@ Forwarded: not-needed
 -#xft-hintstyle=
 -#xft-rgba=
 -#show-language-selector=
-+xft-hintstyle=hintfull
++xft-hintstyle=full
 +xft-rgba=rgb
 +show-language-selector=true
  #show-indicators=
