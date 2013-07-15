@@ -1,7 +1,11 @@
 lightdm-gtk-greeter (1.6.0-2) UNRELEASED; urgency=low
 
+  [ Yves-Alexis Perez ]
   * debian/patches:
     - 04_default-gtk-greeter-config: correct value for hinting. closes: #712434
+
+  [ Evgeni Golov ]
+  * Correct Vcs-* URLs to point to anonscm.debian.org
 
  -- Yves-Alexis Perez <corsac@debian.org>  Sun, 16 Jun 2013 09:46:25 +0200
 
