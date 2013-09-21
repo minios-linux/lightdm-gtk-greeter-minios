@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (1.6.1-1) UNRELEASED; urgency=low
+lightdm-gtk-greeter (1.6.1-1) unstable; urgency=low
 
   [ Yves-Alexis Perez ]
   * New upstream release.
@@ -8,7 +8,7 @@ lightdm-gtk-greeter (1.6.1-1) UNRELEASED; urgency=low
   [ Evgeni Golov ]
   * Correct Vcs-* URLs to point to anonscm.debian.org
 
- -- Yves-Alexis Perez <corsac@debian.org>  Sat, 21 Sep 2013 18:24:50 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Sat, 21 Sep 2013 23:40:56 +0200
 
 lightdm-gtk-greeter (1.6.0-1) unstable; urgency=low
 
