@@ -1,3 +1,11 @@
+lightdm-gtk-greeter (1.6.1-2) UNRELEASED; urgency=low
+
+  * debian/patches:
+    - 04_default-gtk-greeter-config: correct comment for hinting.
+                                                       (really) closes: #712434
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Mon, 23 Sep 2013 22:11:07 +0200
+
 lightdm-gtk-greeter (1.6.1-1) unstable; urgency=low
 
   [ Yves-Alexis Perez ]
