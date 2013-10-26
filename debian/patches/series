@@ -1,2 +1,3 @@
 04_default-gtk-greeter-config.patch
 05_add-enter-shortcut-switch-login-password-fields.patch
+06_support-session-select-before-authentication.patch
