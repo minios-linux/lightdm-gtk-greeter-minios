@@ -1,3 +1,11 @@
+lightdm-gtk-greeter (1.6.1-3) UNRELEASED; urgency=low
+
+  * debian/patches:
+    - 05_add-enter-shortcut-switch-login-password-fields added, support Enter
+      key to move from login to password field.                 closes: #727718
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Fri, 25 Oct 2013 21:39:48 +0200
+
 lightdm-gtk-greeter (1.6.1-2) unstable; urgency=low
 
   * debian/patches:
