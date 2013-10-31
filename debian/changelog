@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (1.6.1-3) UNRELEASED; urgency=low
+lightdm-gtk-greeter (1.6.1-3) unstable; urgency=low
 
   * debian/patches:
     - 05_add-enter-shortcut-switch-login-password-fields added, cherry
@@ -8,7 +8,7 @@ lightdm-gtk-greeter (1.6.1-3) UNRELEASED; urgency=low
       languages selected in the menu not actually set for the current session.
                                                                 closes: #717702
 
- -- Yves-Alexis Perez <corsac@debian.org>  Fri, 25 Oct 2013 21:39:48 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Thu, 31 Oct 2013 09:51:34 +0100
 
 lightdm-gtk-greeter (1.6.1-2) unstable; urgency=low
 
