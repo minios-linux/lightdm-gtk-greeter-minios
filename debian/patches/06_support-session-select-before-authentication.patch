@@ -87,7 +87,7 @@
 +{
 +    if (gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)))
 +    {
-+       gchar *language = g_object_get_data (G_OBJECT (menuitem), "session-key");
++       gchar *language = g_object_get_data (G_OBJECT (menuitem), "language-code");
 +       set_language(language);
 +    }
 +}
@@ -95,7 +95,7 @@
  gboolean
  username_focus_out_cb (GtkWidget *widget, GdkEvent *event, gpointer user_data);
  G_MODULE_EXPORT
-@@ -1728,6 +1770,7 @@ main (int argc, char **argv)
+@@ -1731,6 +1773,7 @@ main (int argc, char **argv)
          radiomenuitem = gtk_radio_menu_item_new_with_label (sessions, lightdm_session_get_name (session));
          g_object_set_data (G_OBJECT (radiomenuitem), "session-key", (gpointer) lightdm_session_get_key (session));
          sessions = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (radiomenuitem));
@@ -103,7 +103,7 @@
          gtk_menu_shell_append (GTK_MENU_SHELL(session_menu), radiomenuitem);
          gtk_widget_show (GTK_WIDGET (radiomenuitem));
      }
-@@ -1776,6 +1819,7 @@ main (int argc, char **argv)
+@@ -1779,6 +1822,7 @@ main (int argc, char **argv)
              radiomenuitem = gtk_radio_menu_item_new_with_label (languages, label);
              g_object_set_data (G_OBJECT (radiomenuitem), "language-code", (gpointer) code);
              languages = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (radiomenuitem));
