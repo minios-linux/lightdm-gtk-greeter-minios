@@ -7,6 +7,8 @@ lightdm-gtk-greeter (1.7.0-1) UNRELEASED; urgency=medium
       upstream.
     -06_support-session-select-before-authentication dropped, included
       upstream. 
+  * debian/control:
+    - update standards version to 3.9.5.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Sun, 29 Dec 2013 14:59:07 +0100
 
