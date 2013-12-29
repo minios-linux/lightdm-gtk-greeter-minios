@@ -1,3 +1,71 @@
+lightdm-gtk-greeter (1.6.1-4) unstable; urgency=low
+
+  * debian/control:
+    - replace gnome-icon-theme by gnome-icon-theme-symbolic.
+  * debian/patches:
+    - 06_support-session-select-before-authentication updated fix typo.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Mon, 18 Nov 2013 21:00:24 +0100
+
+lightdm-gtk-greeter (1.6.1-3) unstable; urgency=low
+
+  * debian/patches:
+    - 05_add-enter-shortcut-switch-login-password-fields added, cherry
+      picked from upstream. support Enter key to move from login to password
+      field.                                                    closes: #727718
+    - 06_support-session-select-before-authentication added, fix session and
+      languages selected in the menu not actually set for the current session.
+                                                                closes: #717702
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Thu, 31 Oct 2013 09:51:34 +0100
+
+lightdm-gtk-greeter (1.6.1-2) unstable; urgency=low
+
+  * debian/patches:
+    - 04_default-gtk-greeter-config: correct comment for hinting.
+                                                       (really) closes: #712434
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 09 Oct 2013 21:59:12 +0200
+
+lightdm-gtk-greeter (1.6.1-1) unstable; urgency=low
+
+  [ Yves-Alexis Perez ]
+  * New upstream release.
+  * debian/patches:
+    - 04_default-gtk-greeter-config: correct value for hinting. closes: #712434
+
+  [ Evgeni Golov ]
+  * Correct Vcs-* URLs to point to anonscm.debian.org
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Sat, 21 Sep 2013 23:40:56 +0200
+
+lightdm-gtk-greeter (1.6.0-1) unstable; urgency=low
+
+  * New upstream release.
+  * debian/control:
+    - update standards version to 3.9.4.
+    - add build-dep on autotools-dev.
+  * debian/patches:
+    - 04_default-gtk-greeter-config refresh for new upstream.
+  * debian/rules:
+    - use autotools-dev addon to rebuild config.{guess,sub} since they are
+      older than apr 2012.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Mon, 03 Jun 2013 22:55:50 +0200
+
+lightdm-gtk-greeter (1.5.1-3) unstable; urgency=low
+
+  * debian/control:
+    - update liblightdm build-dependency to 1.3.5.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Sun, 05 May 2013 15:39:40 +0200
+
+lightdm-gtk-greeter (1.5.1-2) unstable; urgency=low
+
+  * Upload to unstable.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Sun, 05 May 2013 14:16:14 +0200
+
 lightdm-gtk-greeter (1.5.1-1) experimental; urgency=low
 
   * New upstream release.
