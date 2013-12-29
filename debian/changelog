@@ -1,6 +1,12 @@
 lightdm-gtk-greeter (1.7.0-1) UNRELEASED; urgency=medium
 
   * New upstream development release.
+  * debian/patches:
+    - 04_default-gtk-greeter-config refreshed.
+    - 05_add-enter-shortcut-switch-login-password-fields dropped, included
+      upstream.
+    -06_support-session-select-before-authentication dropped, included
+      upstream. 
 
  -- Yves-Alexis Perez <corsac@debian.org>  Sun, 29 Dec 2013 14:59:07 +0100
 
