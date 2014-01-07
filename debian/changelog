@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (1.6.1-5) UNRELEASED; urgency=high
+lightdm-gtk-greeter (1.6.1-5) unstable; urgency=high
 
   * debian/patches:
     - 07_fix-NULL-username addef, fix crash when last username is empty. This
@@ -6,7 +6,7 @@ lightdm-gtk-greeter (1.6.1-5) UNRELEASED; urgency=high
   * debian/control:
     - update standards version to 3.9.5.
 
- -- Yves-Alexis Perez <corsac@debian.org>  Tue, 07 Jan 2014 14:03:39 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Tue, 07 Jan 2014 23:33:27 +0100
 
 lightdm-gtk-greeter (1.6.1-4) unstable; urgency=low
 
