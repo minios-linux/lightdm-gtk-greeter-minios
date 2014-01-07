@@ -1,1 +1,2 @@
 04_default-gtk-greeter-config.patch
+07_fix-NULL-username.patch
