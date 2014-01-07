@@ -2,7 +2,7 @@ lightdm-gtk-greeter (1.7.0-2) UNRELEASED; urgency=medium
 
   * debian/patches:
     - 07_fix-NULL-username added, fix crash when last username is empty. This
-      is CVE-2014-XXXX.                                         closes: #734472
+      is CVE-2014-0979.                                         closes: #734472
 
  -- Yves-Alexis Perez <corsac@debian.org>  Tue, 07 Jan 2014 14:26:26 +0100
 
