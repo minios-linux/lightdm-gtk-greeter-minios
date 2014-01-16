@@ -1,3 +1,10 @@
+lightdm-gtk-greeter (1.6.1-6) UNRELEASED; urgency=medium
+
+  * debian/lightdm-xsession.desktop: drop file from source package, it's for
+    lightdm actually.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Thu, 16 Jan 2014 09:49:27 +0100
+
 lightdm-gtk-greeter (1.6.1-5) unstable; urgency=high
 
   * debian/patches:
