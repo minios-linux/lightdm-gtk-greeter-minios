@@ -1,6 +1,8 @@
 lightdm-gtk-greeter (1.7.1-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * debian/patches:
+    - 07_fix-NULL-username dropped, included upstream.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Tue, 21 Jan 2014 21:15:13 +0100
 
