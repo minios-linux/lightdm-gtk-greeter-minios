@@ -4,8 +4,11 @@ lightdm-gtk-greeter (1.8.0-1) UNRELEASED; urgency=medium
   * debian/patches:
     - 07_fix-NULL-username dropped, included upstream.
     - 04_default-gtk-greeter-config refreshed.
+    - 05_add-enter-shortcut-switch-login-password-fields added back a bit
+      differently, since enter key is broken again.
   * debian/lightdm-xsession.desktop: drop file from source package, it's for
     lightdm actually.
+  * 
 
  -- Yves-Alexis Perez <corsac@debian.org>  Tue, 11 Feb 2014 21:57:02 +0100
 
