@@ -3,6 +3,7 @@ lightdm-gtk-greeter (1.8.0-1) UNRELEASED; urgency=medium
   * New upstream release.
   * debian/patches:
     - 07_fix-NULL-username dropped, included upstream.
+    - 04_default-gtk-greeter-config refreshed.
   * debian/lightdm-xsession.desktop: drop file from source package, it's for
     lightdm actually.
 
