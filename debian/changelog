@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (1.8.1-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (1.8.1-1) experimental; urgency=medium
 
   * New upstream release.
   * debian/patches:
@@ -7,7 +7,7 @@ lightdm-gtk-greeter (1.8.1-1) UNRELEASED; urgency=medium
   * debian/lightdm-xsession.desktop: drop file from source package, it's for
     lightdm actually.
 
- -- Yves-Alexis Perez <corsac@debian.org>  Wed, 12 Feb 2014 21:02:00 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 12 Feb 2014 21:10:12 +0100
 
 lightdm-gtk-greeter (1.7.0-2) experimental; urgency=medium
 
