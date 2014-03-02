@@ -1,3 +1,9 @@
+lightdm-gtk-greeter (1.8.2-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Sun, 02 Mar 2014 16:20:33 +0100
+
 lightdm-gtk-greeter (1.8.1-1) experimental; urgency=medium
 
   * New upstream release.
