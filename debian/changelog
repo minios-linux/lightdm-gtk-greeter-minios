@@ -1,3 +1,11 @@
+lightdm-gtk-greeter (1.8.5-2) UNRELEASED; urgency=medium
+
+  * debian/control, debian/copyright:
+    - patch from Artur Rona to fix various lintian warnings.    closes: #750901
+  * 
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 11 Jun 2014 21:23:58 +0200
+
 lightdm-gtk-greeter (1.8.5-1) unstable; urgency=medium
 
   * New upstream release.

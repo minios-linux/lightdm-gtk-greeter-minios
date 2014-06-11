@@ -1,7 +1,5 @@
-Format-Specification:
- http://wiki.debian.org/Proposals/CopyrightFormat?action=recall&rev=402
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: lightdm
-Upstream-Maintainer: Robert Ancell
 Upstream-Source: https://launchpad.net/lightdm
 
 Files: debian/*
@@ -116,3 +114,12 @@ License: GPL-3
  Public License version 3 can be found in
  `/usr/share/common-licenses/GPL-3'.
 
+License: GPL-3+
+ On Debian systems, the complete text of the GNU General
+ Public License version 3 can be found in
+ `/usr/share/common-licenses/GPL-3'.
+
+License: LGPL-3+
+ On Debian systems, the complete text of the GNU Lesser
+ General Public License version 3 can be found in
+ `/usr/share/common-licenses/LGPL-3'.
