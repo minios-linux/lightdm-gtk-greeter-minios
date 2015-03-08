@@ -11,8 +11,8 @@ Forwarded: not-needed
 
 --- a/data/lightdm-gtk-greeter.conf
 +++ b/data/lightdm-gtk-greeter.conf
-@@ -16,15 +16,15 @@
- # screensaver-timeout = Timeout (in seconds) until the screen blanks when the greeter is called as lockscreen
+@@ -45,15 +45,15 @@
+ #  laptop = false|true ("false" by default) Marks monitor as laptop display
  # 
  [greeter]
 -#background=

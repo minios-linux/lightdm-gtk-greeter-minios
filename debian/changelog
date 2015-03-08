@@ -1,3 +1,12 @@
+lightdm-gtk-greeter (2.0.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+  * debian/patches:
+    - 01_unset_AT_SPI_BUS-X11-property dropped, normally not needed anymore.
+    - 04_default-gtk-greeter-config refreshed for new upstream.
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Sun, 08 Mar 2015 22:20:12 +0100
+
 lightdm-gtk-greeter (1.8.5-2) unstable; urgency=medium
 
   * debian/control, debian/copyright:
