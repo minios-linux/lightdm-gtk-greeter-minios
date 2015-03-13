@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.0-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.0-1) experimental; urgency=medium
 
   * New upstream release.
   * debian/patches:
@@ -7,7 +7,7 @@ lightdm-gtk-greeter (2.0.0-1) UNRELEASED; urgency=medium
   * debian/control:
     - update standards version to 3.9.6.
 
- -- Yves-Alexis Perez <corsac@debian.org>  Sun, 08 Mar 2015 22:20:12 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Fri, 13 Mar 2015 22:40:19 +0100
 
 lightdm-gtk-greeter (1.8.5-2) unstable; urgency=medium
 
