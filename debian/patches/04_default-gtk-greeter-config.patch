@@ -11,7 +11,7 @@ Forwarded: not-needed
 
 --- a/data/lightdm-gtk-greeter.conf
 +++ b/data/lightdm-gtk-greeter.conf
-@@ -45,15 +45,15 @@
+@@ -45,14 +45,14 @@
  #  laptop = false|true ("false" by default) Marks monitor as laptop display
  # 
  [greeter]
@@ -26,10 +26,8 @@ Forwarded: not-needed
  #xft-dpi=
 -#xft-hintstyle=
 -#xft-rgba=
--#show-indicators=
 +xft-hintstyle=hintfull
 +xft-rgba=rgb
-+show-indicators=~language;~session;~power
+ #show-indicators=
  #show-clock=
  #clock-format=
- #keyboard=
