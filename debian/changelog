@@ -1,10 +1,10 @@
-lightdm-gtk-greeter (2.0.0-3) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.0-3) unstable; urgency=medium
 
   * debian/patches:
     - 04_default-gtk-greeter-config: stop overriding upstream configuration
     for indicators, brings the clock back.                      closes: #784627
 
- -- Yves-Alexis Perez <corsac@debian.org>  Mon, 11 May 2015 21:07:23 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Tue, 12 May 2015 20:51:05 +0200
 
 lightdm-gtk-greeter (2.0.0-2) unstable; urgency=medium
 
