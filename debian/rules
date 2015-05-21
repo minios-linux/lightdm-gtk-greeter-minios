@@ -6,5 +6,8 @@ export DEB_BUILD_MAINT_OPTIONS=hardening=+all
 override_dh_auto_configure:
 	dh_auto_configure -- --disable-silent-rules
 
+override_dh_install:
+	dh_install debian/01_debian.conf usr/share/lightdm/lightdm-gtk-greeter.conf.d/
+
 %:
 	dh $@ --parallel --with autotools-dev

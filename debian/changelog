@@ -2,6 +2,13 @@ lightdm-gtk-greeter (2.0.1-1) UNRELEASED; urgency=medium
 
   * New upstream release:
     - fix multiple issues in multi-monitor setup.               closes: #785055
+  * debian/01_debian.conf: 
+    - add Debian default configuration
+  * debian/rules:
+    - ship Debian configuration in newly supported
+    /u/s/lightdm/lightdm-gtk-greeter.conf.d folder.
+  * debian/patches:
+    - 04_default-gtk-greeter-config dropped, we use config folders now.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Thu, 21 May 2015 12:26:45 +0200
 
