@@ -1,3 +1,10 @@
+lightdm-gtk-greeter (2.0.1-1) UNRELEASED; urgency=medium
+
+  * New upstream release:
+    - fix multiple issues in multi-monitor setup.               closes: #785055
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Thu, 21 May 2015 12:26:45 +0200
+
 lightdm-gtk-greeter (2.0.0-3) unstable; urgency=medium
 
   * debian/patches:
