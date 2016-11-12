@@ -1,8 +1,10 @@
 lightdm-gtk-greeter (2.0.2-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * debian/control:
+    - add build-dep on exo-utils for exo-csource.
 
- -- Yves-Alexis Perez <corsac@debian.org>  Thu, 06 Oct 2016 21:13:15 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Sat, 12 Nov 2016 15:17:55 +0100
 
 lightdm-gtk-greeter (2.0.1-2) unstable; urgency=medium
 
