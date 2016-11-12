@@ -3,6 +3,7 @@ lightdm-gtk-greeter (2.0.2-1) UNRELEASED; urgency=medium
   * New upstream release.
   * debian/control:
     - add build-dep on exo-utils for exo-csource.
+    - update standards version to 3.9.8.
   * debian/patches:
     - 01_at-spi added, fix accessibility.                       closes: #802220
 
