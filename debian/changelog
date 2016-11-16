@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.2-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.2-1) unstable; urgency=medium
 
   * New upstream release.
   * debian/control:
@@ -7,7 +7,7 @@ lightdm-gtk-greeter (2.0.2-1) UNRELEASED; urgency=medium
   * debian/patches:
     - 01_at-spi added, fix accessibility.                       closes: #802220
 
- -- Yves-Alexis Perez <corsac@debian.org>  Sat, 12 Nov 2016 15:17:55 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 16 Nov 2016 21:48:17 +0100
 
 lightdm-gtk-greeter (2.0.1-2) unstable; urgency=medium
 
