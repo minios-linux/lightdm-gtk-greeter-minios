@@ -11,6 +11,7 @@ lightdm-gtk-greeter (2.0.3-1) UNRELEASED; urgency=medium
     - drop call to autotools-dev addon.
   * debian/contro:
     - replace autotools-dev build-dep by debhelper >= 9.20160115.
+    - update standards version to 4.1.1. 
 
  -- Yves-Alexis Perez <corsac@debian.org>  Mon, 04 Dec 2017 10:10:42 +0100
 
