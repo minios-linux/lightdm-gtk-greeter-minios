@@ -2,6 +2,9 @@ lightdm-gtk-greeter (2.0.3-1) UNRELEASED; urgency=medium
 
   * New upstream release.
     - fix hangs when Orca is enabled.                           closes: #883215
+  * debian/patches:
+    - 01_at-spi disabled for now: it doesn't apply anymore, and there are
+    ongoing discussions on how to handle a11y properly.
 
  -- Yves-Alexis Perez <corsac@debian.org>  Mon, 04 Dec 2017 10:10:42 +0100
 
