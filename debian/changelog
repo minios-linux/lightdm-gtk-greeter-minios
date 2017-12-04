@@ -1,3 +1,10 @@
+lightdm-gtk-greeter (2.0.3-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+    - fix hangs when Orca is enabled.                           closes: #883215
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Mon, 04 Dec 2017 10:10:42 +0100
+
 lightdm-gtk-greeter (2.0.2-1) unstable; urgency=medium
 
   * New upstream release.
