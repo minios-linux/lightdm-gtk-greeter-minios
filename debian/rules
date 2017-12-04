@@ -10,4 +10,4 @@ override_dh_install:
 	dh_install debian/01_debian.conf usr/share/lightdm/lightdm-gtk-greeter.conf.d/
 
 %:
-	dh $@ --parallel --with autotools-dev
+	dh $@ --parallel
