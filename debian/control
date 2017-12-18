@@ -23,7 +23,7 @@ Breaks: lightdm (<< 0.9.2-1), lightdm-gtk
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Recommends: desktop-base,
-            gnome-icon-theme-symbolic,
+            adwaita-icon-theme,
             gnome-themes-standard,
             policykit-1
 Description: simple display manager (GTK+ greeter)
