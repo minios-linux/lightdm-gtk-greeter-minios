@@ -1,7 +1,7 @@
 Source: lightdm-gtk-greeter
 Section: x11
 Priority: optional
-Maintainer: Debian Xfce Maintainers <pkg-xfce-devel@lists.alioth.debian.org>
+Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
 Uploaders: Yves-Alexis Perez <corsac@debian.org>,
            Emanuele Rocca <ema@debian.org>,
            Simon Huggins <huggie@earth.li>
@@ -13,8 +13,8 @@ Build-Depends: debhelper (>= 9.20160115),
                pkg-config
 Standards-Version: 4.1.2
 Homepage: https://launchpad.net/lightdm-gtk-greeter
-Vcs-Svn: svn://anonscm.debian.org/pkg-xfce/goodies/trunk/lightdm-gtk-greeter
-Vcs-Browser: http://anonscm.debian.org/viewvc/pkg-xfce/goodies/trunk/lightdm-gtk-greeter
+Vcs-Git: https://salsa.debian.org/xfce-team/goodies/lightdm-gtk-greeter.git
+Vcs-Browser: https://salsa.debian.org/xfce-team/goodies/lightdm-gtk-greeter
 
 Package: lightdm-gtk-greeter
 Provides: lightdm-greeter

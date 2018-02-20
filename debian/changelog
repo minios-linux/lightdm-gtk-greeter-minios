@@ -2,6 +2,8 @@ lightdm-gtk-greeter (2.0.3-2) UNRELEASED; urgency=medium
 
   * debian/control:
     - replace gnome-icon-theme-symbolic by adwaita-icon-theme.  closes: #884412
+  * Moved the package to git on salsa.debian.org
+  * Updated the maintainer address to debian-xfce@lists.debian.org
 
  -- Yves-Alexis Perez <corsac@debian.org>  Mon, 18 Dec 2017 16:52:06 +0100
 
