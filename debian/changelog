@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.4-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.4-1) unstable; urgency=medium
 
   * debian/control:
     - replace gnome-icon-theme-symbolic by adwaita-icon-theme.  closes: #884412
@@ -10,7 +10,7 @@ lightdm-gtk-greeter (2.0.4-1) UNRELEASED; urgency=medium
   * d/patches: remove obsolete and unapplier at_spi patch
   * debian/copyright: update for new release
 
- -- Yves-Alexis Perez <corsac@debian.org>  Wed, 21 Feb 2018 11:34:13 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 21 Feb 2018 11:34:28 +0100
 
 lightdm-gtk-greeter (2.0.3-1) unstable; urgency=medium
 
