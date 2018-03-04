@@ -25,7 +25,7 @@ Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Recommends: desktop-base,
             adwaita-icon-theme,
-            gnome-themes-standard,
+            gnome-themes-extra,
             policykit-1
 Description: simple display manager (GTK+ greeter)
  A LightDM greeter that uses the GTK+ toolkit.
