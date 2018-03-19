@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lightdm-gtk-greeter 2.0.4\n"
 "Report-Msgid-Bugs-To: https://launchpad.net/lightdm-gtk-greeter\n"
-"POT-Creation-Date: 2018-02-20 05:35-0500\n"
+"POT-Creation-Date: 2018-03-11 08:53-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgstr ""
 msgid "Unlock"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:1945 src/lightdm-gtk-greeter.glade:557
+#: src/lightdm-gtk-greeter.c:1945 src/lightdm-gtk-greeter.glade:560
 msgid "Log In"
 msgstr ""
 
@@ -105,18 +105,18 @@ msgstr ""
 msgid "Screen Reader"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.glade:281 src/lightdm-gtk-greeter.glade:542
+#: src/lightdm-gtk-greeter.glade:283 src/lightdm-gtk-greeter.glade:545
 msgid "Cancel"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.glade:296
+#: src/lightdm-gtk-greeter.glade:298
 msgid "OK"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.glade:437
+#: src/lightdm-gtk-greeter.glade:440
 msgid "Enter your username"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.glade:458
+#: src/lightdm-gtk-greeter.glade:461
 msgid "Enter your password"
 msgstr ""

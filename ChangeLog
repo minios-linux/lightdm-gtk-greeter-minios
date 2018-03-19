@@ -1,3 +1,143 @@
+2018-03-18  Sean Davis  <smd.seandavis@gmail.com>
+
+	Update for 2.0.5 release
+
+2018-03-18  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-17  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-16  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-15  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-14  Sean Davis  <smd.seandavis@gmail.com>
+
+	Update changelog
+
+2018-03-14  Sean Davis  <smd.seandavis@gmail.com>
+
+	Add config item for enabling at-spi-command
+
+2018-03-14  Sean Davis  <smd.seandavis@gmail.com>
+
+	Populate authors based on bzr log
+
+2018-03-14  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-13  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-12  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-11  Sean Davis  <smd.seandavis@gmail.com>
+
+	Improved appearance with Adwaita, Greybird, and other themes
+
+2018-03-09  Simon Steinbeiß  <ochosi@shimmerproject.org>
+
+	Also add keycap class to restart and shutdown windows
+
+2018-03-08  Simon Steinbeiß  <ochosi@shimmerproject.org>
+
+	Add keycap class to login window for rounded corners
+
+2018-03-06  Simon Steinbeiß  <ochosi@shimmerproject.org>
+
+	Make sure the separators don't alter the panel background
+
+2018-03-06  Simon Steinbeiß  <ochosi@shimmerproject.org>
+
+	Add some padding to hostname
+
+2018-03-05  Simon Steinbeiß  <ochosi@shimmerproject.org>
+
+	Add the osd styleclass to the greeter's panel
+
+2018-03-11  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-10  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-09  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-08  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-07  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-06  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-05  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-04  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-03  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-02  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-03-01  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-02-27  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-02-26  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-02-25  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-02-24  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-02-23  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
+2018-02-21  Sean Davis  <smd.seandavis@gmail.com>
+
+	Show ~power indicator by default
+
+2018-02-21  Launchpad Translations on behalf of lightdm-gtk-greeter-team
+
+	Launchpad automatic translations update.
+
 2018-02-20  Sean Davis  <smd.seandavis@gmail.com>
 
 	Update for 2.0.4 release
