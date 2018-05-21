@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.5-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.5-1) unstable; urgency=medium
 
   * debian/control: fix URI for Vcs-*
   * d/control: replace gnome-themes-standard by gnome-themes-extra
@@ -8,7 +8,7 @@ lightdm-gtk-greeter (2.0.5-1) UNRELEASED; urgency=medium
   * d/p/01_add_back_power_indicator dropped, included upstream
   * d/gbp.conf added, following DEP-14
 
- -- Yves-Alexis Perez <corsac@debian.org>  Mon, 21 May 2018 15:53:52 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Mon, 21 May 2018 15:54:11 +0200
 
 lightdm-gtk-greeter (2.0.4-1) unstable; urgency=medium
 
