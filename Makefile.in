@@ -179,8 +179,8 @@ CSCOPE = cscope
 DIST_SUBDIRS = $(SUBDIRS)
 am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/config.h.in \
 	ABOUT-NLS AUTHORS COPYING ChangeLog NEWS README compile \
-	config.guess config.rpath config.sub install-sh ltmain.sh \
-	missing
+	config.guess config.rpath config.sub depcomp install-sh \
+	ltmain.sh missing
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 distdir = $(PACKAGE)-$(VERSION)
 top_distdir = $(distdir)
@@ -887,9 +887,9 @@ uninstall-am:
 .PHONY: ChangeLog
 
 ChangeLog:
-	(cd $(top_srcdir) && bzr log --gnu-changelog > .changelog.tmp \
+	(cd $(top_srcdir) && git2cl > .changelog.tmp \
 	&& mv .changelog.tmp ChangeLog; rm -f .changelog.tmp) \
-	|| (touch ChangeLog; echo 'Bzr directory not found: installing possibly empty changelog.' >&2)
+	|| (touch ChangeLog; echo 'Git directory not found: installing possibly empty changelog.' >&2)
 
 dist-hook: ChangeLog
 

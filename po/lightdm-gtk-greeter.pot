@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: lightdm-gtk-greeter 2.0.4\n"
+"Project-Id-Version: lightdm-gtk-greeter 2.0.6\n"
 "Report-Msgid-Bugs-To: https://launchpad.net/lightdm-gtk-greeter\n"
-"POT-Creation-Date: 2018-03-11 08:53-0400\n"
+"POT-Creation-Date: 2018-09-10 05:46-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,58 +18,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/lightdm-gtk-greeter.c:520
+#: src/lightdm-gtk-greeter.c:525
 #, c-format
 msgid "Warning: There is still %d user logged in."
 msgid_plural "Warning: There are still %d users logged in."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/lightdm-gtk-greeter.c:1919
+#: src/lightdm-gtk-greeter.c:1924
 msgid "Restart"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:1920
+#: src/lightdm-gtk-greeter.c:1925
 msgid "Are you sure you want to close all programs and restart the computer?"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:1928
+#: src/lightdm-gtk-greeter.c:1933
 msgid "Shut Down"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:1929
+#: src/lightdm-gtk-greeter.c:1934
 msgid "Are you sure you want to close all programs and shut down the computer?"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:1943
+#: src/lightdm-gtk-greeter.c:1948
 msgid "Unlock"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:1945 src/lightdm-gtk-greeter.glade:560
+#: src/lightdm-gtk-greeter.c:1950 src/lightdm-gtk-greeter.glade:560
 msgid "Log In"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:2134
+#: src/lightdm-gtk-greeter.c:2139
 msgid "Failed to start session"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:2264
+#: src/lightdm-gtk-greeter.c:2269
 msgid "Other"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:2281 src/lightdm-gtk-greeter.c:2618
+#: src/lightdm-gtk-greeter.c:2286 src/lightdm-gtk-greeter.c:2623
 msgid "Guest Session"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:2495
+#: src/lightdm-gtk-greeter.c:2500
 msgid "Incorrect password, please try again"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:2502
+#: src/lightdm-gtk-greeter.c:2507
 msgid "Failed to authenticate"
 msgstr ""
 
-#: src/lightdm-gtk-greeter.c:2626
+#: src/lightdm-gtk-greeter.c:2631
 msgid "Other..."
 msgstr ""
 
