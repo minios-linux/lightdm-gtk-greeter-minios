@@ -2,9 +2,7 @@ Source: lightdm-gtk-greeter
 Section: x11
 Priority: optional
 Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
-Uploaders: Yves-Alexis Perez <corsac@debian.org>,
-           Emanuele Rocca <ema@debian.org>,
-           Simon Huggins <huggie@earth.li>
+Uploaders: Yves-Alexis Perez <corsac@debian.org>
 Build-Depends: debhelper (>= 9.20160115),
                exo-utils,
                intltool,
