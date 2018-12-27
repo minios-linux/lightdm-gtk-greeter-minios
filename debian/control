@@ -17,8 +17,6 @@ Vcs-Browser: https://salsa.debian.org/xfce-extras-team/lightdm-gtk-greeter
 
 Package: lightdm-gtk-greeter
 Provides: lightdm-greeter
-Replaces: lightdm (<< 0.9.2-1), lightdm-gtk
-Breaks: lightdm (<< 0.9.2-1), lightdm-gtk
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Recommends: desktop-base,
