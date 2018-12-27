@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.6-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.6-1) unstable; urgency=medium
 
   * New upstream version 2.0.6
   * d/control: drop Simon and Emanuele from uploaders, thanks!
@@ -7,7 +7,7 @@ lightdm-gtk-greeter (2.0.6-1) UNRELEASED; urgency=medium
   * d/control: slightly update long description
   * update debhelper compat to 10
 
- -- Yves-Alexis Perez <corsac@debian.org>  Thu, 27 Dec 2018 17:06:22 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Thu, 27 Dec 2018 17:15:47 +0100
 
 lightdm-gtk-greeter (2.0.5-1) unstable; urgency=medium
 
