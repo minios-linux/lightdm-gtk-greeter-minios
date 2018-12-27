@@ -3,7 +3,7 @@ Section: x11
 Priority: optional
 Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
 Uploaders: Yves-Alexis Perez <corsac@debian.org>
-Build-Depends: debhelper (>= 9.20160115),
+Build-Depends: debhelper (>= 10),
                exo-utils,
                intltool,
                libgtk-3-dev,
@@ -24,4 +24,6 @@ Recommends: desktop-base,
             gnome-themes-extra,
             policykit-1
 Description: simple display manager (GTK+ greeter)
- A LightDM greeter that uses the GTK+ toolkit.
+ lightdm-gtk-greeter is greeter shell for the LightDM login manager. It uses
+ the GTK+ toolkit and integrates well with desktop environment using that
+ toolkit, like the Xfce desktop environment.
