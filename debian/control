@@ -3,7 +3,7 @@ Section: x11
 Priority: optional
 Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
 Uploaders: Yves-Alexis Perez <corsac@debian.org>
-Build-Depends: debhelper (>= 10),
+Build-Depends: debhelper (>= 12),
                exo-utils,
                intltool,
                libgtk-3-dev,
