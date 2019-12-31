@@ -1,11 +1,11 @@
-lightdm-gtk-greeter (2.0.7-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.7-1) unstable; urgency=medium
 
   * d/control: update dh compat level to 12
   * d/control: update standards version to 4.4.1
   * d/watch: update with uscan special strings
   * New upstream version 2.0.7
 
- -- Yves-Alexis Perez <corsac@debian.org>  Tue, 31 Dec 2019 12:59:19 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Tue, 31 Dec 2019 12:59:29 +0100
 
 lightdm-gtk-greeter (2.0.6-1) unstable; urgency=medium
 
