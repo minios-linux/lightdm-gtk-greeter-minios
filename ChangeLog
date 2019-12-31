@@ -1,3 +1,62 @@
+2019-11-15  Sean Davis <smd.seandavis@gmail.com>
+
+	* NEWS: Update changelog
+
+2019-11-15  Sean Davis <smd.seandavis@gmail.com>
+
+	* configure.ac: Update for 2.0.7 release
+
+2019-11-15  Sean Davis <smd.seandavis@gmail.com>
+
+	* NEWS, po/ar.po, po/ast.po, po/be.po, po/bg.po, po/bn.po,
+	po/bo.po, po/br.po, po/bs.po, po/ca.po, po/ca@valencia.po,
+	po/cs.po, po/da.po, po/de.po, po/el.po, po/en_AU.po, po/en_CA.po,
+	po/en_GB.po, po/eo.po, po/es.po, po/et.po, po/eu.po, po/fi.po,
+	po/fr.po, po/fy.po, po/gd.po, po/gl.po, po/he.po, po/hi.po,
+	po/hr.po, po/hu.po, po/ia.po, po/id.po, po/is.po, po/it.po,
+	po/ja.po, po/kk.po, po/km.po, po/ko.po, po/ku.po, po/lb.po,
+	po/lt.po, po/lv.po, po/mhr.po, po/ml.po, po/ms.po, po/nb.po,
+	po/nl.po, po/nn.po, po/oc.po, po/pl.po, po/pt.po, po/pt_BR.po,
+	po/ro.po, po/ru.po, po/sd.po, po/si.po, po/sk.po, po/sl.po,
+	po/sq.po, po/sr.po, po/sv.po, po/ta.po, po/te.po, po/th.po,
+	po/tr.po, po/ug.po, po/uk.po, po/uz.po, po/vi.po, po/wae.po,
+	po/zh_CN.po, po/zh_HK.po, po/zh_TW.po: Refresh translations
+
+2019-10-19  Sean Davis <smd.seandavis@gmail.com>
+
+	* src/lightdm-gtk-greeter.c: Remove mlockall.  Protect memory from being paged to disk, as we deal with passwords According to systemd-dev, "mlockall() is generally a bad idea and certainly has no place in a
+	graphical program.  A program like this uses lots of memory and it
+	is crucial that this memory can be paged out to relieve memory
+	pressure." With systemd version 239 the ulimit for RLIMIT_MEMLOCK was set to 16
+	MiB and therefore the mlockall call would fail. This is lucky
+	becasue the subsequent mmap would not fail.  With systemd version 240 the RLIMIT_MEMLOCK is now set to 64 MiB and
+	now the mlockall no longer fails. However, it not possible to mmap
+	in all the memory and because that would still exceed the MEMLOCK
+	limit.  " See https://bugzilla.redhat.com/show_bug.cgi?id=1662857 &
+	canonical/lightdm#55 RLIMIT_MEMLOCK = 64 MiB means, arctica-greeter will most likely fail
+	with 64 bit and will always fail on 32 bit systems.  Hence we better disable it.  Ported from Unity Greeter / Slick Greeter / Artica Greeter https://bugs.launchpad.net/ubuntu/+source/unity-greeter/+bug/1815493
+	linuxmint/slick-greeter#127
+
+2019-07-22  Sean Davis <smd.seandavis@gmail.com>
+
+	* .gitignore: Add *.o to .gitignore
+
+2019-07-22  Sean Davis <smd.seandavis@gmail.com>
+
+	* po/ar.po, po/ast.po, po/be.po, po/bg.po, po/bn.po, po/bo.po,
+	po/br.po, po/bs.po, po/ca.po, po/ca@valencia.po, po/cs.po,
+	po/da.po, po/de.po, po/el.po, po/en_AU.po, po/en_CA.po,
+	po/en_GB.po, po/eo.po, po/es.po, po/et.po, po/eu.po, po/fi.po,
+	po/fr.po, po/fy.po, po/gd.po, po/gl.po, po/he.po, po/hi.po,
+	po/hr.po, po/hu.po, po/ia.po, po/id.po, po/is.po, po/it.po,
+	po/ja.po, po/kk.po, po/km.po, po/ko.po, po/ku.po, po/lb.po,
+	po/lt.po, po/lv.po, po/mhr.po, po/ml.po, po/ms.po, po/nb.po,
+	po/nl.po, po/nn.po, po/oc.po, po/pl.po, po/pt.po, po/pt_BR.po,
+	po/ro.po, po/ru.po, po/sd.po, po/si.po, po/sk.po, po/sl.po,
+	po/sq.po, po/sr.po, po/sv.po, po/ta.po, po/te.po, po/th.po,
+	po/tr.po, po/ug.po, po/uk.po, po/uz.po, po/vi.po, po/wae.po,
+	po/zh_CN.po, po/zh_HK.po, po/zh_TW.po: Refresh translations
+
 2018-09-10  Sean Davis <smd.seandavis@gmail.com>
 
 	* NEWS, configure.ac: Update for 2.0.6 release
