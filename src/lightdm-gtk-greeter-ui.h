@@ -54,7 +54,7 @@ static const char lightdm_gtk_greeter_ui[] =
   "appearance\">False</property><property name=\"visible\">True</property>"
   "<property name=\"can_focus\">False</property><property name=\"accel_pat"
   "h\">&lt;Login&gt;/a11y/font</property><property name=\"label\" translat"
-  "able=\"yes\">Large Font</property><signal name=\"toggled\" handler=\"a1"
+  "able=\"yes\">Large Text</property><signal name=\"toggled\" handler=\"a1"
   "1y_font_cb\" swapped=\"no\"/></object></child><child><object class=\"Gt"
   "kCheckMenuItem\" id=\"high_contrast_menuitem\"><property name=\"use_act"
   "ion_appearance\">False</property><property name=\"visible\">True</prope"

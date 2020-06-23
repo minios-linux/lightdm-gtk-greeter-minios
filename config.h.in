@@ -10,6 +10,15 @@
 /* GETTEXT package name */
 #undef GETTEXT_PACKAGE
 
+/* Define if "$AYATANA_IDO_PKG" is present */
+#undef HAVE_AYATANA_LIBIDO
+
+/* Define if "$AYATANA_INDICATOR_PKG" is present */
+#undef HAVE_AYATANA_LIBINDICATOR
+
+/* Define if "libayatana-indicator/indicator-ng.h" is present */
+#undef HAVE_AYATANA_LIBINDICATOR_NG
+
 /* Define to 1 if you have the Mac OS X function CFLocaleCopyCurrent in the
    CoreFoundation framework. */
 #undef HAVE_CFLOCALECOPYCURRENT
@@ -34,10 +43,10 @@
 /* Define to 1 if you have the <inttypes.h> header file. */
 #undef HAVE_INTTYPES_H
 
-/* Define if "$IDO_PKG" is present */
+/* Define if "$UNITY_IDO_PKG" is present */
 #undef HAVE_LIBIDO
 
-/* Define if "$INDICATOR_PKG" is present */
+/* Define if "$UNITY_INDICATOR_PKG" is present */
 #undef HAVE_LIBINDICATOR
 
 /* Define if "libindicator/indicator-ng.h" is present */
@@ -72,6 +81,15 @@
 
 /* Define to 1 if you have the <unistd.h> header file. */
 #undef HAVE_UNISTD_H
+
+/* Define if "$UNITY_IDO_PKG" is present */
+#undef HAVE_UNITY_LIBIDO
+
+/* Define if "$UNITY_INDICATOR_PKG" is present */
+#undef HAVE_UNITY_LIBINDICATOR
+
+/* Define if "libindicator/indicator-ng.h" is present */
+#undef HAVE_UNITY_LIBINDICATOR_NG
 
 /* Command to start indicators service */
 #undef INDICATOR_SERVICES_COMMAND

@@ -4,7 +4,7 @@
  * Copyright (C) 2012 - 2013, Lionel Le Folgoc <mrpouit@ubuntu.com>
  * Copyright (C) 2012, Julien Lavergne <gilir@ubuntu.com>
  * Copyright (C) 2013 - 2015, Simon Steinbeiß <ochosi@shimmerproject.org>
- * Copyright (C) 2013 - 2018, Sean Davis <smd.seandavis@gmail.com>
+ * Copyright (C) 2013 - 2020, Sean Davis <sean@bluesabre.org>
  * Copyright (C) 2014, Andrew P. <pan.pav.7c5@gmail.com>
  *
  * This program is free software: you can redistribute it and/or modify it under
@@ -35,15 +35,27 @@
 #include <glib/gslist.h>
 
 #ifdef HAVE_LIBINDICATOR
-#include <libindicator/indicator-object.h>
-#ifdef HAVE_LIBINDICATOR_NG
-#include <libindicator/indicator-ng.h>
-#endif
+    #ifdef HAVE_UNITY_LIBINDICATOR
+        #include <libindicator/indicator-object.h>
+    #else
+        #include <libayatana-indicator/indicator-object.h>
+    #endif
+    #ifdef HAVE_LIBINDICATOR_NG
+        #ifdef HAVE_UNITY_LIBINDICATOR_NG
+            #include <libindicator/indicator-ng.h>
+        #else
+            #include <libayatana-indicator/indicator-ng.h>
+        #endif
+    #endif
 #endif
 
-#ifdef HAVE_LIBIDO
 /* Some indicators need ido library */
-#include <libido/libido.h>
+#ifdef HAVE_LIBIDO
+    #ifdef HAVE_UNITY_LIBIDO
+        #include <libido/libido.h>
+    #else
+        #include <libayatana-ido/libayatana-ido.h>
+    #endif
 #endif
 
 #ifdef HAVE_LIBXKLAVIER
@@ -1495,6 +1507,81 @@ reassign_menu_item_accel (GtkWidget *item)
         gtk_container_foreach (GTK_CONTAINER (submenu), (GtkCallback)reassign_menu_item_accel, NULL);
 }
 
+gboolean
+greeter_g_key_file_load_from_config_dirs (GKeyFile       *key_file,
+                                          const gchar    *file,
+                                          gchar         **full_path,
+                                          GKeyFileFlags   flags,
+                                          GError        **error)
+{
+  gchar **all_config_dirs;
+  const gchar * user_config_dir;
+  const gchar * const * system_config_dirs;
+  gsize i, j;
+  gboolean found_file;
+
+  g_return_val_if_fail (key_file != NULL, FALSE);
+  g_return_val_if_fail (!g_path_is_absolute (file), FALSE);
+
+  user_config_dir = g_get_user_config_dir ();
+  system_config_dirs = g_get_system_config_dirs ();
+  all_config_dirs = g_new (gchar *, g_strv_length ((gchar **)system_config_dirs) + 2);
+
+  i = 0;
+  all_config_dirs[i++] = g_strdup (user_config_dir);
+
+  j = 0;
+  while (system_config_dirs[j] != NULL)
+    all_config_dirs[i++] = g_strdup (system_config_dirs[j++]);
+  all_config_dirs[i] = NULL;
+
+  found_file = g_key_file_load_from_dirs (key_file,
+                                          file,
+                                          (const gchar **)all_config_dirs,
+                                          full_path,
+                                          flags,
+                                          error);
+
+  g_strfreev (all_config_dirs);
+
+  return found_file;
+}
+
+static gchar*
+find_indicator_exec (const gchar *name)
+{
+    gchar *indicator;
+    gchar *desktop;
+    gchar *exec = NULL;
+    GKeyFile *keyfile;
+
+    #ifdef HAVE_UNITY_LIBINDICATOR_NG
+        indicator = g_strdup_printf ("indicator-%s", name);
+    #else
+        indicator = g_strdup_printf ("ayatana-indicator-%s", name);
+    #endif
+
+    desktop = g_strdup_printf ("autostart/%s.desktop", indicator);
+
+    keyfile = g_key_file_new ();
+    if (greeter_g_key_file_load_from_config_dirs (keyfile, desktop, NULL, G_KEY_FILE_NONE, NULL)) {
+        exec = g_key_file_get_string (keyfile, "Desktop Entry", "Exec", NULL);
+    } else {
+        g_free (desktop);
+
+        desktop = g_strdup_printf ("%s/%s.service", SYSTEMD_SERVICE_DIR, indicator);
+
+        if (g_key_file_load_from_file (keyfile, desktop, G_KEY_FILE_NONE, NULL)) {
+            exec = g_key_file_get_string (keyfile, "Service", "ExecStart", NULL);
+        }
+    }
+
+    g_key_file_free (keyfile);
+    g_free (desktop);
+
+    return exec;
+}
+
 static void
 init_indicators (void)
 {
@@ -1503,6 +1590,7 @@ init_indicators (void)
     gpointer          iter_value;
     gsize             length = 0;
     guint             i;
+    GError           *error = NULL;
 
     #ifdef HAVE_LIBINDICATOR
     IndicatorObject  *io = NULL;
@@ -1589,11 +1677,25 @@ init_indicators (void)
         #ifdef HAVE_LIBINDICATOR_NG
         else
         {   /* service file */
+            #ifdef HAVE_UNITY_LIBINDICATOR_NG
             if (strchr (names[i], '.'))
                 path = g_strdup_printf ("%s/%s", UNITY_INDICATOR_DIR, names[i]);
             else
                 path = g_strdup_printf ("%s/com.canonical.indicator.%s", UNITY_INDICATOR_DIR, names[i]);
-            io = INDICATOR_OBJECT (indicator_ng_new_for_profile (path, "desktop_greeter", NULL));
+            #else
+            if (strchr (names[i], '.'))
+                path = g_strdup_printf ("%s/%s", AYATANA_INDICATOR_DIR, names[i]);
+            else
+                path = g_strdup_printf ("%s/org.ayatana.indicator.%s", AYATANA_INDICATOR_DIR, names[i]);
+            #endif
+            io = INDICATOR_OBJECT (indicator_ng_new_for_profile (path, "desktop_greeter", &error));
+            if (io) {
+                gchar *exec = find_indicator_exec (names[i]);
+                if (exec) {
+                    spawn_line_pid (exec, G_SPAWN_SEARCH_PATH, NULL);
+                    g_free (exec);
+                }
+            }
         }
         #endif
 
@@ -1621,8 +1723,16 @@ init_indicators (void)
         }
         else
         {
-            g_warning ("Indicator \"%s\": failed to load", names[i]);
+            if (error != NULL) {
+                g_warning ("Indicator \"%s\": Failed to load from %s: %s", names[i], path, error->message);
+                g_clear_error (&error);
+            } else {
+                g_warning ("Indicator \"%s\": failed to load", names[i]);
+            }
         }
+
+        if (error != NULL)
+            g_clear_error (&error);
 
         g_free (path);
         #endif
@@ -2497,7 +2607,7 @@ authentication_complete_cb (LightDMGreeter *ldm)
         if (prompted)
         {
             if (!have_pam_error)
-                set_message_label (LIGHTDM_MESSAGE_TYPE_ERROR, _("Incorrect password, please try again"));
+                set_message_label (LIGHTDM_MESSAGE_TYPE_ERROR, _("Your password is incorrect. Please try again."));
             start_authentication (lightdm_greeter_get_authentication_user (ldm));
         }
         else
