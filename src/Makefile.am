@@ -1,7 +1,7 @@
 #
 # Copyright (C) 2010 - 2011, Robert Ancell <robert.ancell@canonical.com>
 # Copyright (C) 2012 - 2013, Lionel Le Folgoc <mrpouit@ubuntu.com>
-# Copyright (C) 2013 - 2018, Sean Davis <smd.seandavis@gmail.com>
+# Copyright (C) 2013 - 2020, Sean Davis <sean@bluesabre.org>
 # Copyright (C) 2014, Andrew P. <pan.pav.7c5@gmail.com>
 # Copyright (C) 2015, Simon Steinbeiß <ochosi@shimmerproject.org>
 #
@@ -40,6 +40,8 @@ AM_CPPFLAGS = \
 	-DCONFIG_FILE=\""$(sysconfdir)/lightdm/lightdm-gtk-greeter.conf"\" \
 	-DINDICATOR_DIR=\""$(INDICATORDIR)"\" \
 	-DUNITY_INDICATOR_DIR=\""$(UNITY_INDICATORDIR)"\" \
+	-DAYATANA_INDICATOR_DIR=\""$(AYATANA_INDICATORDIR)"\" \
+	-DSYSTEMD_SERVICE_DIR=\""$(SYSTEMD_SERVICE_DIR)"\" \
 	$(WARN_CFLAGS)
 
 lightdm_gtk_greeter_CFLAGS = \
@@ -47,9 +49,7 @@ lightdm_gtk_greeter_CFLAGS = \
 	$(GMODULE_CFLAGS) \
 	$(GTHREAD_CFLAGS) \
 	$(LIGHTDMGOBJECT_CFLAGS) \
-	$(LIBX11_CFLAGS) \
-	$(LIBINDICATOR_CFLAGS) \
-	$(LIBIDO_CFLAGS)
+	$(LIBX11_CFLAGS)
 
 lightdm_gtk_greeter_LDADD = \
 	$(GTK_LIBS) \
@@ -57,21 +57,41 @@ lightdm_gtk_greeter_LDADD = \
 	$(GTHREAD_LIBS) \
 	$(LIGHTDMGOBJECT_LIBS) \
 	$(LIBX11_LIBS) \
-	$(LIBINDICATOR_LIBS) \
-	$(LIBIDO_LIBS) \
 	$(LIBXKLAVIER_LIBS)\
 	-lm
+
+if HAVE_UNITY_LIBINDICATOR
+
+lightdm_gtk_greeter_CFLAGS += \
+	$(UNITY_LIBINDICATOR_CFLAGS) \
+	$(UNITY_LIBIDO_CFLAGS)
+
+lightdm_gtk_greeter_LDADD += \
+	$(UNITY_LIBINDICATOR_LIBS) \
+	$(UNITY_LIBIDO_LIBS)
+
+else
+
+lightdm_gtk_greeter_CFLAGS += \
+	$(AYATANA_LIBINDICATOR_CFLAGS) \
+	$(AYATANA_LIBIDO_CFLAGS)
+
+lightdm_gtk_greeter_LDADD += \
+	$(AYATANA_LIBINDICATOR_LIBS) \
+	$(AYATANA_LIBIDO_LIBS)
+
+endif
 
 if MAINTAINER_MODE
 
 lightdm-gtk-greeter-ui.h: $(srcdir)/lightdm-gtk-greeter.glade Makefile
-	$(AM_V_GEN) exo-csource --static --strip-comments --strip-content --name=lightdm_gtk_greeter_ui $< >$@
+	$(AM_V_GEN) xdt-csource --static --strip-comments --strip-content --name=lightdm_gtk_greeter_ui $< >$@
 
 lightdm-gtk-greeter-css-fallback.h: $(srcdir)/lightdm-gtk-greeter-fallback.css Makefile
-	$(AM_V_GEN) exo-csource --static --name=lightdm_gtk_greeter_css_fallback $< >$@
+	$(AM_V_GEN) xdt-csource --static --name=lightdm_gtk_greeter_css_fallback $< >$@
 
 lightdm-gtk-greeter-css-application.h: $(srcdir)/lightdm-gtk-greeter-application.css Makefile
-	$(AM_V_GEN) exo-csource --static --name=lightdm_gtk_greeter_css_application $< >$@
+	$(AM_V_GEN) xdt-csource --static --name=lightdm_gtk_greeter_css_application $< >$@
 
 DISTCLEANFILES = \
 	$(lightdm_gtk_greeter_built_sources)

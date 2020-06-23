@@ -1,3 +1,260 @@
+2020-06-22  Sean Davis <smd.seandavis@gmail.com>
+
+	* NEWS, configure.ac: Update for 2.0.8 release
+
+2020-06-22  Sean Davis <smd.seandavis@gmail.com>
+
+	* configure.ac, src/Makefile.am, src/lightdm-gtk-greeter.c: Improve
+	builds and error handling
+
+2020-06-22  Sean Davis <smd.seandavis@gmail.com>
+
+	* src/lightdm-gtk-greeter.c: Respect XDG autostart paths
+
+2020-06-22  Sean Davis <smd.seandavis@gmail.com>
+
+	* configure.ac, src/lightdm-gtk-greeter.c: Fix loading Unity and
+	Ayatana indicators
+
+2020-06-21  Sean Davis <smd.seandavis@gmail.com>
+
+	* NEWS, configure.ac, src/Makefile.am, src/lightdm-gtk-greeter.c: 
+	Add support for Ayatana indicators (fixes #74)
+
+2020-06-21  Sean Davis <smd.seandavis@gmail.com>
+
+	* NEWS: Update changelog
+
+2020-06-21  Sean Davis <smd.seandavis@gmail.com>
+
+	* AUTHORS, Makefile.am, autogen.sh, configure.ac, data/Makefile.am,
+	src/Makefile.am, src/greeterbackground.c, src/greeterbackground.h,
+	src/greeterconfiguration.c, src/greeterconfiguration.h,
+	src/greeterdeprecated.c, src/greeterdeprecated.h,
+	src/greetermenubar.c, src/lightdm-gtk-greeter.c: Refresh copyrights
+
+2020-06-21  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* .github/workflows/distcheck.yml: workflows/distcheck: Add git2cl
+	dependency
+
+2020-06-21  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* .github/workflows/distcheck.yml: workflows/distcheck: Run apt
+	update first
+
+2020-06-21  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* .github/workflows/distcheck.yml: Create distcheck.yml Add new action to run distcheck on each commit
+
+2020-06-21  Sean Davis <smd.seandavis@gmail.com>
+
+	* configure.ac: Drop xdg-csource dependency outside of maintainer
+	mode (detected via autogen.sh) (fixes #53)
+
+2020-06-21  Sean Davis <smd.seandavis@gmail.com>
+
+	* src/greeterbackground.c: greeterbackground: Fix deprecated
+	instance private data API
+
+2020-06-21  Sean Davis <smd.seandavis@gmail.com>
+
+	* autogen.sh, configure.ac, src/Makefile.am: Move from exo-csource
+	to xdt-csource
+
+2020-06-18  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate /po/lightdm-gtk-greeter.pot in de translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'de' language.
+
+2020-06-13  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/lt.po: Translate /po/lightdm-gtk-greeter.pot in lt translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'lt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt_BR.po: Translate /po/lightdm-gtk-greeter.pot in pt_BR translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt_BR' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/hu.po: Translate /po/lightdm-gtk-greeter.pot in hu translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'hu' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/hu.po: Translate /po/lightdm-gtk-greeter.pot in hu translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'hu' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/hu.po: Translate /po/lightdm-gtk-greeter.pot in hu translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'hu' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/he.po: Translate /po/lightdm-gtk-greeter.pot in he translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'he' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/he.po: Translate /po/lightdm-gtk-greeter.pot in he translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'he' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* : Translate /po/lightdm-gtk-greeter.pot in id translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'id' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/uk.po: Translate /po/lightdm-gtk-greeter.pot in uk translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'uk' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-06-11  Sean Davis <smd.seandavis@gmail.com>
+
+	* AUTHORS, Makefile.am, autogen.sh, configure.ac, data/Makefile.am,
+	src/Makefile.am, src/greeterbackground.c, src/greeterbackground.h,
+	src/greeterconfiguration.c, src/greeterconfiguration.h,
+	src/greeterdeprecated.c, src/greeterdeprecated.h,
+	src/greetermenubar.c, src/lightdm-gtk-greeter.c: Update copyright
+	email
+
+2020-06-11  Sean Davis <smd.seandavis@gmail.com>
+
+	* AUTHORS, configure.ac, lightdm-gtk-greeter.doap: Update URLs
+
+2020-06-11  Sean Davis <smd.seandavis@gmail.com>
+
+	* README, README.md: Update README
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* : Translate /po/lightdm-gtk-greeter.pot in da translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'da' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/nl.po: Translate /po/lightdm-gtk-greeter.pot in nl translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'nl' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/da.po: Translate /po/lightdm-gtk-greeter.pot in da translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'da' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/sr.po: Translate /po/lightdm-gtk-greeter.pot in sr translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'sr' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* : Translate /po/lightdm-gtk-greeter.pot in oc translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'oc' language.
+
+2020-06-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-06-11  Sean Davis <smd.seandavis@gmail.com>
+
+	* lightdm-gtk-greeter.pot => po/lightdm-gtk-greeter.pot: Fix .pot
+	file location
+
+2020-06-11  Sean Davis <smd.seandavis@gmail.com>
+
+	* .gitignore, lightdm-gtk-greeter.pot: Restore
+	lightdm-gtk-greeter.pot
+
+2020-06-11  Sean Davis <smd.seandavis@gmail.com>
+
+	* po/ar.po, po/ast.po, po/be.po, po/bg.po, po/bn.po, po/bo.po,
+	po/br.po, po/bs.po, po/ca.po, po/ca@valencia.po, po/cs.po,
+	po/da.po, po/de.po, po/el.po, po/en_AU.po, po/en_CA.po,
+	po/en_GB.po, po/eo.po, po/es.po, po/et.po, po/eu.po, po/fi.po,
+	po/fr.po, po/fy.po, po/gd.po, po/gl.po, po/he.po, po/hi.po,
+	po/hr.po, po/hu.po, po/ia.po, po/id.po, po/is.po, po/it.po,
+	po/ja.po, po/kab.po, po/kk.po, po/km.po, po/ko.po, po/ku.po,
+	po/lb.po, po/lt.po, po/lv.po, po/mhr.po, po/ml.po, po/ms.po,
+	po/nb.po, po/nl.po, po/nn.po, po/oc.po, po/pl.po, po/pt.po,
+	po/pt_BR.po, po/ro.po, po/ru.po, po/sd.po, po/si.po, po/sk.po,
+	po/sl.po, po/sq.po, po/sr.po, po/sv.po, po/ta.po, po/te.po,
+	po/th.po, po/tr.po, po/ug.po, po/uk.po, po/uz.po, po/vi.po,
+	po/wae.po, po/zh_CN.po, po/zh_HK.po, po/zh_TW.po: Refresh
+	translations from Launchpad
+
+2020-05-31  Adam Nielsen <malvineous@shikadi.net>
+
+	* configure.ac: Allow building with newer versions of gettext
+
+2019-11-15  Sean Davis <smd.seandavis@gmail.com>
+
+	* src/lightdm-gtk-greeter.c: Replace ungrammatical comma splice in
+	'Incorrect password' message (LP: #1810143)
+
+2019-11-15  Sean Davis <smd.seandavis@gmail.com>
+
+	* src/lightdm-gtk-greeter.glade: Use 'Large Text' instead of 'Large
+	Font' (LP: #1829070)
+
 2019-11-15  Sean Davis <smd.seandavis@gmail.com>
 
 	* NEWS: Update changelog
