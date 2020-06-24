@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.8-1) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.8-1) unstable; urgency=medium
 
   * d/watch updated following Github migration
   * New upstream version 2.0.8
@@ -6,7 +6,7 @@ lightdm-gtk-greeter (2.0.8-1) UNRELEASED; urgency=medium
   * migrate to debhelper-compat for dh compat level
   * d/control: update build-deps for new release
 
- -- Yves-Alexis Perez <corsac@debian.org>  Tue, 23 Jun 2020 12:23:43 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 24 Jun 2020 18:00:13 +0200
 
 lightdm-gtk-greeter (2.0.7-1) unstable; urgency=medium
 
