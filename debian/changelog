@@ -5,6 +5,8 @@ lightdm-gtk-greeter (2.0.8-2) UNRELEASED; urgency=medium
 
   [ Debian Janitor ]
   * Trim trailing whitespace.
+  * Set upstream metadata fields: Bug-Database, Bug-Submit (from ./configure),
+    Repository, Repository-Browse.
 
  --  <thomasw@fastmail.cn>  Thu, 16 Jul 2020 00:17:34 -0400
 
