@@ -1,6 +1,10 @@
 lightdm-gtk-greeter (2.0.8-2) UNRELEASED; urgency=medium
 
+  [  ]
   * Set "orca=reader" in 01_debian.conf
+
+  [ Debian Janitor ]
+  * Trim trailing whitespace.
 
  --  <thomasw@fastmail.cn>  Thu, 16 Jul 2020 00:17:34 -0400
 
@@ -103,7 +107,7 @@ lightdm-gtk-greeter (2.0.1-1) unstable; urgency=medium
 
   * New upstream release:
     - fix multiple issues in multi-monitor setup.               closes: #785055
-  * debian/01_debian.conf: 
+  * debian/01_debian.conf:
     - add Debian default configuration
   * debian/rules:
     - ship Debian configuration in newly supported
@@ -202,7 +206,7 @@ lightdm-gtk-greeter (1.7.0-1) experimental; urgency=medium
     - 05_add-enter-shortcut-switch-login-password-fields dropped, included
       upstream.
     -06_support-session-select-before-authentication dropped, included
-      upstream. 
+      upstream.
   * debian/control:
     - update standards version to 3.9.5.
 
