@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.8-2) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.8-2) unstable; urgency=medium
 
   [ Thomas ]
   * Set "orca=reader" in 01_debian.conf
@@ -14,7 +14,7 @@ lightdm-gtk-greeter (2.0.8-2) UNRELEASED; urgency=medium
   [ Yves-Alexis Perez ]
   * lintian: drop unused invalid tag override
 
- -- Yves-Alexis Perez <corsac@debian.org>  Wed, 04 Nov 2020 17:56:20 +0100
+ -- Yves-Alexis Perez <corsac@debian.org>  Wed, 04 Nov 2020 17:56:54 +0100
 
 lightdm-gtk-greeter (2.0.8-1) unstable; urgency=medium
 
