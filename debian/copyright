@@ -1,6 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: lightdm-gtk-greeter
 Upstream-Source: https://launchpad.net/lightdm-gtk-greeter
+Upstream-Contact: Robert Ancell
 
 Files: *
 Copyright: Sean Davis
