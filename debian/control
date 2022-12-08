@@ -10,7 +10,7 @@ Build-Depends: debhelper-compat (= 13),
                liblightdm-gobject-dev,
                pkg-config
 Standards-Version: 4.6.0
-Homepage: https://launchpad.net/lightdm-gtk-greeter
+Homepage: https://github.com/Xubuntu/lightdm-gtk-greeter
 Vcs-Git: https://salsa.debian.org/xfce-extras-team/lightdm-gtk-greeter.git
 Vcs-Browser: https://salsa.debian.org/xfce-extras-team/lightdm-gtk-greeter
 
