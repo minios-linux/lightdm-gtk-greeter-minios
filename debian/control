@@ -21,7 +21,7 @@ Depends: ${misc:Depends}, ${shlibs:Depends}
 Recommends: desktop-base,
             adwaita-icon-theme,
             gnome-themes-extra,
-            policykit-1
+            polkitd | policykit-1
 Description: simple display manager (GTK+ greeter)
  lightdm-gtk-greeter is greeter shell for the LightDM login manager. It uses
  the GTK+ toolkit and integrates well with desktop environment using that
