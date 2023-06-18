@@ -1,4 +1,4 @@
-lightdm-gtk-greeter (2.0.8-3) UNRELEASED; urgency=medium
+lightdm-gtk-greeter (2.0.8-3) unstable; urgency=medium
 
   [ Unit 193 ]
   * d/copyright: Correct upstream name, lightdm → lightdm-gtk-greeter.
@@ -24,7 +24,7 @@ lightdm-gtk-greeter (2.0.8-3) UNRELEASED; urgency=medium
   * update lintian override context
   * d/control: update standards version to 4.6.2
 
- -- Yves-Alexis Perez <corsac@debian.org>  Sun, 18 Jun 2023 11:23:44 +0200
+ -- Yves-Alexis Perez <corsac@debian.org>  Sun, 18 Jun 2023 11:28:23 +0200
 
 lightdm-gtk-greeter (2.0.8-2) unstable; urgency=medium
 
