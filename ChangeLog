@@ -1,3 +1,733 @@
+2024-02-24  Sean Davis <sean@bluesabre.org>
+
+	* AUTHORS, Makefile.am, NEWS, autogen.sh, configure.ac,
+	data/Makefile.am, src/Makefile.am, src/greeterbackground.c,
+	src/greeterbackground.h, src/greeterconfiguration.c,
+	src/greeterconfiguration.h, src/greeterdeprecated.c,
+	src/greeterdeprecated.h, src/greetermenubar.c,
+	src/greeteruserimage.c, src/greeteruserimage.h,
+	src/lightdm-gtk-greeter.c: Updates for release
+
+2024-01-30  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/mhr.po: Translate po/lightdm-gtk-greeter.pot in mhr 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'mhr'.
+
+2024-01-18  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ru.po: Translate po/lightdm-gtk-greeter.pot in ru 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'ru'.
+
+2024-01-18  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ru.po: Translate po/lightdm-gtk-greeter.pot in ru 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'ru'.
+
+2024-01-18  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ru.po: Translate po/lightdm-gtk-greeter.pot in ru 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'ru'.
+
+2024-01-14  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #156 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-5.0.0 Bump actions/setup-python from 4.7.1 to 5.0.0
+
+2024-01-08  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'de'.
+
+2024-01-08  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'de'.
+
+2024-01-08  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'de'.
+
+2023-12-06  dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+	* .github/workflows/track-lp-issues.yaml: Bump actions/setup-python
+	from 4.7.1 to 5.0.0 Bumps
+	[actions/setup-python](https://github.com/actions/setup-python) from
+	4.7.1 to 5.0.0.  - [Release notes](https://github.com/actions/setup-python/releases) -
+
+	[Commits](https://github.com/actions/setup-python/compare/v4.7.1...v5.0.0)--- updated-dependencies: - dependency-name: actions/setup-python   dependency-type: direct:production   update-type: version-update:semver-major ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+2023-11-04  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #153 from
+	Xubuntu/dependabot/github_actions/actions/checkout-4.1.1 Bump actions/checkout from 4.1.0 to 4.1.1
+
+2023-10-06  Sean Davis <sean@bluesabre.org>
+
+	* .github/workflows/track-lp-issues.yaml: Install hub
+
+2023-10-06  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #152 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.7.1 Bump actions/setup-python from 4.7.0 to 4.7.1
+
+2023-09-29  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #151 from
+	Xubuntu/dependabot/github_actions/actions/checkout-4.1.0 Bump actions/checkout from 4.0.0 to 4.1.0
+
+2023-09-09  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ka.po: Translate po/lightdm-gtk-greeter.pot in ka 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'ka'.
+
+2023-09-08  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #150 from
+	Xubuntu/dependabot/github_actions/actions/checkout-4.0.0 Bump actions/checkout from 3.6.0 to 4.0.0
+
+2023-09-02  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #149 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.6.0 Bump actions/checkout from 3.5.3 to 3.6.0
+
+2023-08-20  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #146 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.7.0 Bump actions/setup-python from 4.6.1 to 4.7.0
+
+2023-06-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ja.po: Translate po/lightdm-gtk-greeter.pot in ja 100% translated source file: 'po/lightdm-gtk-greeter.pot' on 'ja'.
+
+2023-06-11  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #144 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.6.1 Bump actions/setup-python from 4.6.0 to 4.6.1
+
+2023-06-11  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #145 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.5.3 Bump actions/checkout from 3.5.2 to 3.5.3
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-05-15  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate po/lightdm-gtk-greeter.pot in de 100% translated for the source file 'po/lightdm-gtk-greeter.pot' on
+	the 'de' language.
+
+2023-04-21  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #143 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.6.0 Bump actions/setup-python from 4.5.0 to 4.6.0
+
+2023-04-14  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #142 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.5.2 Bump actions/checkout from 3.5.1 to 3.5.2
+
+2023-04-13  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #141 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.5.1 Bump actions/checkout from 3.5.0 to 3.5.1
+
+2023-03-26  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #139 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.5.0 Bump actions/checkout from 3.3.0 to 3.5.0
+
+2023-01-14  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #135 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.3.0 Bump actions/checkout from 3.2.0 to 3.3.0
+
+2023-01-14  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #136 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.5.0 Bump actions/setup-python from 4.3.1 to 4.5.0
+
+2022-12-15  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #133 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.2.0 Bump actions/checkout from 3.1.0 to 3.2.0
+
+2022-12-15  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #132 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.3.1 Bump actions/setup-python from 4.3.0 to 4.3.1
+
+2022-12-08  dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+	* .github/workflows/track-lp-issues.yaml: Bump actions/setup-python
+	from 4.3.0 to 4.3.1 Bumps
+	[actions/setup-python](https://github.com/actions/setup-python) from
+	4.3.0 to 4.3.1.  - [Release notes](https://github.com/actions/setup-python/releases) -
+
+	[Commits](https://github.com/actions/setup-python/compare/v4.3.0...v4.3.1)--- updated-dependencies: - dependency-name: actions/setup-python   dependency-type: direct:production   update-type: version-update:semver-patch ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+2022-10-10  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #129 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.3.0 Bump actions/setup-python from 4.2.0 to 4.3.0
+
+2022-10-04  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #128 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.1.0 Bump actions/checkout from 3.0.2 to 3.1.0
+
+2022-09-18  Sean Davis <sean@bluesabre.org>
+
+	* .github/lpbugtracker.py: Sync extended bug details from Launchpad
+
+2022-09-02  Simon Steinbeiﬂ <simon.steinbeiss@elfenbeinturm.at>
+
+	* : Merge pull request #125 from a1346054/fixes Simple maintenance improvements
+
+2022-08-27  a1346054 <36859588+a1346054@users.noreply.github.com>
+
+	* README.md, data/sample-lightdm-gtk-greeter.css,
+	src/greeter_menu_bar.xml, src/greeterbackground.c,
+	src/greetermenubar.c, src/greetermenubar.h,
+	src/lightdm-gtk-greeter.c: Stop mixing tabs and spaces
+
+2022-08-29  Simon Steinbeiﬂ <simon.steinbeiss@elfenbeinturm.at>
+
+	* : Merge pull request #124 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.2.0 Bump actions/setup-python from 4.1.0 to 4.2.0
+
+2022-08-27  a1346054 <36859588+a1346054@users.noreply.github.com>
+
+	* README.md: Use https links
+
+2022-08-27  a1346054 <36859588+a1346054@users.noreply.github.com>
+
+	* src/greeterbackground.c, src/lightdm-gtk-greeter.c: Fix typos
+
+2022-08-27  a1346054 <36859588+a1346054@users.noreply.github.com>
+
+	* autogen.sh: Fix exit condition
+
+2022-08-02  dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+	* .github/workflows/track-lp-issues.yaml: Bump actions/setup-python
+	from 4.1.0 to 4.2.0 Bumps
+	[actions/setup-python](https://github.com/actions/setup-python) from
+	4.1.0 to 4.2.0.  - [Release notes](https://github.com/actions/setup-python/releases) -
+
+	[Commits](https://github.com/actions/setup-python/compare/v4.1.0...v4.2.0)--- updated-dependencies: - dependency-name: actions/setup-python   dependency-type: direct:production   update-type: version-update:semver-minor ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+2022-07-26  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #120 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.1.0 Bump actions/setup-python from 4.0.0 to 4.1.0
+
+2022-07-26  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #122 from kbucheli/default_session allow to configure a default session manager
+
+2022-07-20  Konrad Bucheli <konrad.bucheli@psi.ch>
+
+	* data/lightdm-gtk-greeter.conf, src/greeterconfiguration.h,
+	src/lightdm-gtk-greeter.c: support configuring the keyboard layouts
+	of the ~layout indicator
+
+2022-07-11  dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+	* .github/workflows/track-lp-issues.yaml: Bump actions/setup-python
+	from 4.0.0 to 4.1.0 Bumps
+	[actions/setup-python](https://github.com/actions/setup-python) from
+	4.0.0 to 4.1.0.  - [Release notes](https://github.com/actions/setup-python/releases) -
+
+	[Commits](https://github.com/actions/setup-python/compare/v4.0.0...v4.1.0)--- updated-dependencies: - dependency-name: actions/setup-python   dependency-type: direct:production   update-type: version-update:semver-minor ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+2022-07-06  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #118 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-4.0.0 Bump actions/setup-python from 3.1.2 to 4.0.0
+
+2022-05-20  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #117 from arialdomartini/patch-1 typo: it's => its
+
+2022-05-13  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #116 from
+	Xubuntu/dependabot/github_actions/actions/setup-python-3.1.2 Bump actions/setup-python from 3.1.1 to 3.1.2
+
+2022-05-13  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #115 from
+	Xubuntu/dependabot/github_actions/actions/checkout-3.0.2 Bump actions/checkout from 2 to 3.0.2
+
+2022-04-21  dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+	* .github/workflows/distcheck.yml,
+	.github/workflows/track-lp-issues.yaml: Bump actions/checkout from 2
+	to 3.0.2 Bumps [actions/checkout](https://github.com/actions/checkout) from 2
+	to 3.0.2.  - [Release notes](https://github.com/actions/checkout/releases) -
+
+	[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)- [Commits](https://github.com/actions/checkout/compare/v2...v3.0.2) --- updated-dependencies: - dependency-name: actions/checkout   dependency-type: direct:production   update-type: version-update:semver-major ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+2022-04-07  dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+	* .github/workflows/track-lp-issues.yaml: Bump actions/setup-python
+	from 2 to 3.1.1 Bumps
+	[actions/setup-python](https://github.com/actions/setup-python) from
+	2 to 3.1.1.  - [Release notes](https://github.com/actions/setup-python/releases) -
+
+	[Commits](https://github.com/actions/setup-python/compare/v2...v3.1.1)--- updated-dependencies: - dependency-name: actions/setup-python   dependency-type: direct:production   update-type: version-update:semver-major ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+2022-01-04  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2021-12-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-12-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-12-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-12-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-12-27  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt_BR.po: Translate /po/lightdm-gtk-greeter.pot in pt_BR translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt_BR' language.
+
+2021-12-13  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/gl.po: Translate /po/lightdm-gtk-greeter.pot in gl translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'gl' language.
+
+2021-11-17  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/he.po: Translate /po/lightdm-gtk-greeter.pot in he translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'he' language.
+
+2021-11-15  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #103 from matiasdelellis/master Add option to round faces.
+
+2021-11-15  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #80 from atemp/username-stripping Strip spaces off of entered usernames.
+
+2021-10-28  Heinz Deinhart <heinz@nix.at>
+
+	* src/lightdm-gtk-greeter.c: code indention fix
+
+2021-10-28  Heinz Deinhart <heinz@nix.at>
+
+	* src/greeterconfiguration.h, src/lightdm-gtk-greeter.c: make
+	username trimming unconditionally by default
+
+2021-10-12  Matias De lellis <mati86dl@gmail.com>
+
+	* data/lightdm-gtk-greeter.conf, src/greeterconfiguration.h,
+	src/greeteruserimage.c, src/greeteruserimage.h,
+	src/lightdm-gtk-greeter.c: Add another option to highlight the
+	logged in user.  This adds an emblem to easily highlight the image of the user. it is
+	very similar to what many dialogs use.
+
+2021-08-22  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-08-22  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-08-06  Matias De lellis <mati86dl@gmail.com>
+
+	* src/greeteruserimage.c: Add a couple of macros to improve the
+	readability of the code.  When I just started this PR, I don't understand why these
+	comparisons, and with this it is clearer.
+
+2021-08-06  Matias De lellis <mati86dl@gmail.com>
+
+	* src/greeteruserimage.c: Change the hardcoded icon size around the
+	code, to use a unique define.  It allows to change it easier if necessary. It could probably be
+	configurable, but it is outside of this PR.
+
+2021-08-06  Matias De lellis <mati86dl@gmail.com>
+
+	* data/lightdm-gtk-greeter.conf, src/greeterconfiguration.h,
+	src/greeteruserimage.c: Add option to round user avatars.  This last code is based on the gnome-control-center user panel.
+
+2021-08-05  Matias De lellis <mati86dl@gmail.com>
+
+	* src/Makefile.am, src/greeteruserimage.c, src/greeteruserimage.h,
+	src/lightdm-gtk-greeter.c: Refactor user image code. Move the code
+	to its own file.  Don't save the name of the icon, nor the pixbuf of the image by
+	default.  The advantage of saving them is minimal, and the avatar
+	for each user are generated just when necessary, so we can do the
+	same.
+
+2021-08-05  Matias De lellis <mati86dl@gmail.com>
+
+	* src/lightdm-gtk-greeter.c: Change the default user avatar creation
+	prioritizing the GtkPixbuf.  Add a unique return of the function, in order to be able to modify
+	the user's personal photos and also the default images.  Also add as fallback the stock_person icon. Used in older themes.
+
+2021-07-29  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/bg.po: Translate /po/lightdm-gtk-greeter.pot in bg translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'bg' language.
+
+2021-07-29  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/bg.po: Translate /po/lightdm-gtk-greeter.pot in bg translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'bg' language.
+
+2021-07-12  Max G <max3227@gmail.com>
+
+	* src/lightdm-gtk-greeter.c, src/lightdm-gtk-greeter.glade: Added
+	key shortcut for reboot action [ALT+Delete]
+
+2021-06-20  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-05-31  Sean Davis <sean@bluesabre.org>
+
+	* .github/lpbugtracker.py, .github/workflows/track-lp-issues.yaml: 
+	Use hub binary provided by actions/checkout@v2
+
+2021-05-30  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #76 from philipzae/patch-1 remove wiki link as it doesn't go anywhere
+
+2021-05-30  Sean Davis <sean@bluesabre.org>
+
+	* .github/lpbugtracker.py: Do not import Incomplete bugs
+
+2021-05-30  Sean Davis <sean@bluesabre.org>
+
+	* .github/workflows/track-lp-issues.yaml: Match cron to -settings
+
+2021-05-30  Sean Davis <sean@bluesabre.org>
+
+	* .github/dependabot.yml, .github/lpbugtracker.py,
+	.github/workflows/track-lp-issues.yaml: Add test LP issue sync
+
+2021-05-30  Sean Davis <sean@bluesabre.org>
+
+	* .github/workflows/distcheck.yml: Install autopoint and gettext for
+	distcheck workflow
+
+2021-05-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-05-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-05-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-05-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-11  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-11  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ar.po: Translate /po/lightdm-gtk-greeter.pot in ar translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ar' language.
+
+2021-04-05  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-04-05  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-04-05  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-03-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-03-28  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2021-03-03  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ko.po: Translate /po/lightdm-gtk-greeter.pot in ko translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ko' language.
+
+2021-02-20  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/fr.po: Translate /po/lightdm-gtk-greeter.pot in fr translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'fr' language.
+
+2021-02-20  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/fr.po: Translate /po/lightdm-gtk-greeter.pot in fr translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'fr' language.
+
+2021-02-19  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/fr.po: Translate /po/lightdm-gtk-greeter.pot in fr translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'fr' language.
+
+2021-01-04  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #83 from darkshram/master Add Cinnamon and LXQt badges.
+
+2021-01-02  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pt.po: Translate /po/lightdm-gtk-greeter.pot in pt translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pt' language.
+
+2020-12-30  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/be.po: Translate /po/lightdm-gtk-greeter.pot in be translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'be' language.
+
+2020-12-21  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/it.po: Translate /po/lightdm-gtk-greeter.pot in it translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'it' language.
+
+2020-12-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/it.po: Translate /po/lightdm-gtk-greeter.pot in it translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'it' language.
+
+2020-12-12  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/fi.po: Translate /po/lightdm-gtk-greeter.pot in fi translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'fi' language.
+
+2020-11-29  Joel Barrios DueÒas <jbarrios@joel-laptop.alcancelibre.org>
+
+	* data/badges/cinnamon2d_badge-symbolic.svg,
+	data/badges/cinnamon_badge-symbolic.svg,
+	data/badges/lxqt_badge-symbolic.svg: Add Cinnamon and LXQt badges.
+
+2020-11-20  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/lv.po: Translate /po/lightdm-gtk-greeter.pot in lv translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'lv' language.
+
+2020-11-18  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate /po/lightdm-gtk-greeter.pot in de translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'de' language.
+
+2020-11-18  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate /po/lightdm-gtk-greeter.pot in de translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'de' language.
+
+2020-11-17  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/de.po: Translate /po/lightdm-gtk-greeter.pot in de translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'de' language.
+
+2020-11-10  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/sv.po: Translate /po/lightdm-gtk-greeter.pot in sv translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'sv' language.
+
+2020-10-18  Sean Davis <bluesabre@users.noreply.github.com>
+
+	* : Merge pull request #81 from WAS-D/patch-1 Adding a usage example to the greeter config
+
+2020-10-10  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/oc.po: Translate /po/lightdm-gtk-greeter.pot in oc translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'oc' language.
+
+2020-10-10  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/oc.po: Translate /po/lightdm-gtk-greeter.pot in oc translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'oc' language.
+
+2020-10-08  WAS-D <67601886+WAS-D@users.noreply.github.com>
+
+	* data/lightdm-gtk-greeter.conf: Adding a usage example to the
+	greeter config Because god knows how long I had to search the internet to find this
+	information. I had to go into distro lightdm-gtk-greeter.config(s)
+	to find how to use it since I could not find forum questions or
+	documentation about the lightdm-gtk-greeter.config file.
+
+2020-10-05  Heinz Deinhart <heinz.deinhart@tuwien.ac.at>
+
+	* src/greeterconfiguration.h, src/lightdm-gtk-greeter.c: add option
+	for username stripping
+
+2020-09-11  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/ru.po: Translate /po/lightdm-gtk-greeter.pot in ru translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'ru' language.
+
+2020-08-22  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/zh_CN.po: Translate /po/lightdm-gtk-greeter.pot in zh_CN translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'zh_CN' language.
+
+2020-08-19  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/tr.po: Translate /po/lightdm-gtk-greeter.pot in tr translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'tr' language.
+
+2020-08-06  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-08-06  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-08-06  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-08-06  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-08-06  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-08-06  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/es.po: Translate /po/lightdm-gtk-greeter.pot in es translation completed updated for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'es' language.
+
+2020-07-31  Yousuf 'Jay' Philips <philipz85@hotmail.com>
+
+	* README.md: remove wiki link as it doesn't go anywhere
+
+2020-07-17  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/zh_TW.po: Translate /po/lightdm-gtk-greeter.pot in zh_TW translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'zh_TW' language.
+
+2020-06-30  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/cs.po: Translate /po/lightdm-gtk-greeter.pot in cs translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'cs' language.
+
+2020-06-24  transifex-integration[bot] <43880903+transifex-integration[bot]@users.noreply.github.com>
+
+	* po/pl.po: Translate /po/lightdm-gtk-greeter.pot in pl translation completed for the source file
+	'/po/lightdm-gtk-greeter.pot' on the 'pl' language.
+
 2020-06-22  Sean Davis <smd.seandavis@gmail.com>
 
 	* NEWS, configure.ac: Update for 2.0.8 release

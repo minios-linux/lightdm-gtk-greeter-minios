@@ -4,7 +4,7 @@
  * Copyright (C) 2012 - 2013, Lionel Le Folgoc <mrpouit@ubuntu.com>
  * Copyright (C) 2012, Julien Lavergne <gilir@ubuntu.com>
  * Copyright (C) 2013 - 2015, Simon Steinbeiß <ochosi@shimmerproject.org>
- * Copyright (C) 2013 - 2020, Sean Davis <sean@bluesabre.org>
+ * Copyright (C) 2013 - 2024, Sean Davis <sean@bluesabre.org>
  * Copyright (C) 2014, Andrew P. <pan.pav.7c5@gmail.com>
  *
  * This program is free software: you can redistribute it and/or modify it under
@@ -67,6 +67,7 @@
 #include "src/greeterconfiguration.h"
 #include "src/greetermenubar.h"
 #include "src/greeterbackground.h"
+#include "src/greeteruserimage.h"
 #include "src/lightdm-gtk-greeter-ui.h"
 #include "src/lightdm-gtk-greeter-css-fallback.h"
 #include "src/lightdm-gtk-greeter-css-application.h"
@@ -162,8 +163,6 @@ static gboolean message_label_is_empty (void);
 static void set_message_label (LightDMMessageType type, const gchar *text);
 
 /* User image */
-static GdkPixbuf *default_user_pixbuf = NULL;
-static gchar *default_user_icon = NULL;
 static void set_user_image (const gchar *username);
 
 /* External command (keyboard, reader) */
@@ -199,7 +198,7 @@ static gchar* get_session (void);
 static void set_session (const gchar *session);
 void session_selected_cb (GtkMenuItem *menuitem, gpointer user_data);
 
-/* Sesion language */
+/* Session language */
 static gchar *current_language;
 static gchar* get_language (void);
 static void set_language (const gchar *language);
@@ -797,41 +796,14 @@ set_message_label (LightDMMessageType type, const gchar *text)
 static void
 set_user_image (const gchar *username)
 {
-    const gchar *path;
-    LightDMUser *user = NULL;
     GdkPixbuf *image = NULL;
-    GError *error = NULL;
 
     if (!gtk_widget_get_visible (GTK_WIDGET (user_image)))
         return;
 
-    if (username)
-        user = lightdm_user_list_get_user_by_name (lightdm_user_list_get_instance (), username);
-
-    if (user)
-    {
-        path = lightdm_user_get_image (user);
-        if (path)
-        {
-            image = gdk_pixbuf_new_from_file_at_scale (path, 80, 80, FALSE, &error);
-            if (image)
-            {
-                gtk_image_set_from_pixbuf (GTK_IMAGE (user_image), image);
-                g_object_unref (image);
-                return;
-            }
-            else
-            {
-                g_debug ("Failed to load user image: %s", error->message);
-                g_clear_error (&error);
-            }
-        }
-    }
-
-    if (default_user_pixbuf)
-        gtk_image_set_from_pixbuf (GTK_IMAGE (user_image), default_user_pixbuf);
-    else
-        gtk_image_set_from_icon_name (GTK_IMAGE (user_image), default_user_icon, GTK_ICON_SIZE_DIALOG);
+    image = greeter_get_user_image (username);
+    gtk_image_set_from_pixbuf (GTK_IMAGE (user_image), image);
+    g_object_unref (image);
 }
 
 /* MenuCommand */
@@ -1030,6 +1002,7 @@ static void
 set_session (const gchar *session)
 {
     gchar *last_session = NULL;
+    gchar *greeter_default_session = NULL;
     GList *sessions = lightdm_get_sessions ();
 
     /* Validation */
@@ -1043,16 +1016,23 @@ set_session (const gchar *session)
         else
         {
             /* default */
-            const gchar* default_session = lightdm_greeter_get_default_session_hint (greeter);
-            if (g_strcmp0 (session, default_session) != 0 &&
-                is_valid_session (sessions, default_session))
-                session = default_session;
-            /* first in the sessions list */
-            else if (sessions)
-                session = lightdm_session_get_key (sessions->data);
-            /* give up */
+            greeter_default_session = config_get_string (NULL, CONFIG_KEY_DEFAULT_SESSION, NULL);
+            if (greeter_default_session && g_strcmp0 (session, greeter_default_session) != 0 &&
+                is_valid_session (sessions, greeter_default_session))
+                session = greeter_default_session;
             else
-                session = NULL;
+            {
+                const gchar* default_session = lightdm_greeter_get_default_session_hint (greeter);
+                if (g_strcmp0 (session, default_session) != 0 &&
+                    is_valid_session (sessions, default_session))
+                    session = default_session;
+                /* first in the sessions list */
+                else if (sessions)
+                    session = lightdm_session_get_key (sessions->data);
+                /* give up */
+                else
+                    session = NULL;
+            }
         }
     }
 
@@ -1082,12 +1062,13 @@ set_session (const gchar *session)
             menu_iter = menu_items;
 
         if (menu_iter)
-	        gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (menu_iter->data), TRUE);
+            gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (menu_iter->data), TRUE);
     }
 
     g_free (current_session);
     current_session = g_strdup (session);
     g_free (last_session);
+    g_free (greeter_default_session);
 }
 
 void
@@ -1783,6 +1764,13 @@ layout_selected_cb (GtkCheckMenuItem *menuitem, gpointer user_data)
 static void
 update_layouts_menu (void)
 {
+    gchar **layouts;
+    gsize num_layouts = 0;
+
+    layouts = config_get_string_list (NULL, CONFIG_KEY_KEYBOARD_LAYOUTS, NULL);
+    if (layouts)
+        num_layouts = g_strv_length (layouts);
+
     #ifdef HAVE_LIBXKLAVIER
     XklConfigRegistry *registry;
     XklConfigRec *config;
@@ -1810,6 +1798,23 @@ update_layouts_menu (void)
         const gchar *layout = config->layouts[i] ? config->layouts[i] : "";
         const gchar *variant = config->variants[i] ? config->variants[i] : "";
         gchar *label = strlen (variant) > 0 ? g_strdup_printf ("%s_%s", layout, variant) : g_strdup (layout);
+
+        /* is the keyboard layout part of keyboard-layouts? */
+        if (num_layouts) {
+            gboolean layout_in_config = FALSE;
+            for (gint j = 0; j < num_layouts; ++j)
+            {
+                if (g_strcmp0 (layouts[j], label) == 0)
+                {
+                    layout_in_config = TRUE;
+                    break;
+                }
+            }
+            if (!layout_in_config) {
+                g_free(label);
+                continue;
+            }
+        }
 
         GtkWidget *menuitem = gtk_radio_menu_item_new (menu_group);
         menu_group = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (menuitem));
@@ -1847,6 +1852,23 @@ update_layouts_menu (void)
     for (item = lightdm_get_layouts (); item; item = g_list_next (item))
     {
         LightDMLayout *layout = item->data;
+
+        /* is the keyboard layout part of keyboard-layouts? */
+        if (num_layouts) {
+            gboolean layout_in_config = FALSE;
+            for (gint j = 0; j < num_layouts; ++j)
+            {
+                if (g_strcmp0 (layouts[j], lightdm_layout_get_name (layout)) == 0)
+                {
+                    layout_in_config = TRUE;
+                    break;
+                }
+            }
+            if (!layout_in_config) {
+                continue;
+            }
+        }
+
         GtkWidget *menuitem = gtk_radio_menu_item_new (menu_group);
         menu_group = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (menuitem));
 
@@ -1861,6 +1883,9 @@ update_layouts_menu (void)
         gtk_widget_show (GTK_WIDGET (menuitem));
     }
     #endif
+
+    if (layouts)
+        g_strfreev (layouts);
 }
 
 static void
@@ -1937,7 +1962,7 @@ xkl_xevent_filter (GdkXEvent *xev, GdkEvent *event, gpointer  data)
 }
 #endif
 
-/* a11y indciator */
+/* a11y indicator */
 
 void
 a11y_font_cb (GtkCheckMenuItem *item)
@@ -2127,19 +2152,19 @@ start_authentication (const gchar *username)
         lightdm_greeter_authenticate (greeter, NULL);
 #endif
 
-		if (lightdm_greeter_get_lock_hint (greeter))
-		{
-			GList * items = lightdm_user_list_get_users (lightdm_user_list_get_instance ());
-			for (GList * item = items; item; item = item->next)
-			{
-				LightDMUser *user = item->data;
-				if( lightdm_user_get_logged_in (user))
-				{
-					gtk_entry_set_text (username_entry,lightdm_user_get_name(user));
-					break;
-				}
-			}
-		}
+        if (lightdm_greeter_get_lock_hint (greeter))
+        {
+            GList * items = lightdm_user_list_get_users (lightdm_user_list_get_instance ());
+            for (GList * item = items; item; item = item->next)
+            {
+                LightDMUser *user = item->data;
+                if( lightdm_user_get_logged_in (user))
+                {
+                    gtk_entry_set_text (username_entry,lightdm_user_get_name(user));
+                    break;
+                }
+            }
+        }
     }
     else if (g_strcmp0 (username, "*guest") == 0)
     {
@@ -2295,6 +2320,14 @@ G_MODULE_EXPORT
 gboolean
 username_focus_out_cb (GtkWidget *widget, GdkEvent *event, gpointer user_data)
 {
+    const gchar *username = gtk_entry_get_text (username_entry);
+    gchar *stripped_username = g_strdup (username);
+
+    g_strstrip (stripped_username);
+    if (g_strcmp0 (username, stripped_username) != 0)
+        gtk_entry_set_text (username_entry, stripped_username);
+    g_free (stripped_username);
+
     if (!g_strcmp0(gtk_entry_get_text (username_entry), "") == 0)
         start_authentication (gtk_entry_get_text (username_entry));
     return FALSE;
@@ -2410,7 +2443,7 @@ set_displayed_user (LightDMGreeter *ldm, const gchar *username)
     else
     {
         set_language (lightdm_language_get_code (lightdm_get_language ()));
-        set_session (lightdm_greeter_get_default_session_hint (ldm));
+        set_session (NULL);
     }
     gtk_widget_set_tooltip_text (GTK_WIDGET (user_combo), user_tooltip);
     start_authentication (username);
@@ -2867,7 +2900,7 @@ main (int argc, char **argv)
         out to relieve memory pressure."
 
         With systemd version 239 the ulimit for RLIMIT_MEMLOCK was set to 16 MiB
-        and therefore the mlockall call would fail. This is lucky becasue the subsequent mmap would not fail.
+        and therefore the mlockall call would fail. This is lucky because the subsequent mmap would not fail.
 
         With systemd version 240 the RLIMIT_MEMLOCK is now set to 64 MiB
         and now the mlockall no longer fails. However, it not possible to mmap in all
@@ -2898,8 +2931,6 @@ main (int argc, char **argv)
     textdomain (GETTEXT_PACKAGE);
 
     g_unix_signal_add (SIGTERM, (GSourceFunc)sigterm_cb, /* is_callback */ GINT_TO_POINTER (TRUE));
-
-    default_user_icon = g_strdup("avatar-default");
 
     config_init ();
 
@@ -2969,16 +3000,16 @@ main (int argc, char **argv)
                          ScreenSaverActive, DefaultExposures);
     }
 
-    /* Set GTK+ settings */
+    /* Set GTK settings */
     value = config_get_string (NULL, CONFIG_KEY_THEME, NULL);
     if (value)
     {
-        g_debug ("[Configuration] Changing GTK+ theme to '%s'", value);
+        g_debug ("[Configuration] Changing GTK theme to '%s'", value);
         g_object_set (gtk_settings_get_default (), "gtk-theme-name", value, NULL);
         g_free (value);
     }
     g_object_get (gtk_settings_get_default (), "gtk-theme-name", &default_theme_name, NULL);
-    g_debug ("[Configuration] GTK+ theme: '%s'", default_theme_name);
+    g_debug ("[Configuration] GTK theme: '%s'", default_theme_name);
 
     value = config_get_string (NULL, CONFIG_KEY_ICON_THEME, NULL);
     if (value)
@@ -3109,6 +3140,7 @@ main (int argc, char **argv)
     gtk_accel_map_add_entry ("<Login>/a11y/keyboard", GDK_KEY_F3, 0);
     gtk_accel_map_add_entry ("<Login>/a11y/reader", GDK_KEY_F4, 0);
     gtk_accel_map_add_entry ("<Login>/power/shutdown", GDK_KEY_F4, GDK_MOD1_MASK);
+    gtk_accel_map_add_entry ("<Login>/power/reboot", GDK_KEY_Delete, GDK_MOD1_MASK);
 
     init_indicators ();
 
@@ -3135,28 +3167,6 @@ main (int argc, char **argv)
         gtk_widget_hide (GTK_WIDGET (gtk_builder_get_object (builder, "user_image_border")));
         gtk_widget_hide (GTK_WIDGET (user_image));  /* Hide to mark image is disabled */
         gtk_widget_set_size_request (GTK_WIDGET (user_combo), 250, -1);
-    }
-    else
-    {
-        value = config_get_string (NULL, CONFIG_KEY_DEFAULT_USER_IMAGE, NULL);
-        if (value)
-        {
-            if (value[0] == '#')
-            {
-                g_free (default_user_icon);
-                default_user_icon = g_strdup (value + 1);
-            }
-            else
-            {
-                default_user_pixbuf = gdk_pixbuf_new_from_file_at_scale (value, 80, 80, FALSE, &error);
-                if (!default_user_pixbuf)
-                {
-                    g_warning ("Failed to load default user image: %s", error->message);
-                    g_clear_error (&error);
-                }
-            }
-            g_free (value);
-        }
     }
 
     icon_theme = gtk_icon_theme_get_default ();
