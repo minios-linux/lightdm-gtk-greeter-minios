@@ -1,5 +1,4 @@
 version=4
-opts="pgpsigurlmangle=s/$/.asc/, \
- downloadurlmangle=s%tag/(@ANY_VERSION@)%download/$1/@PACKAGE@-$1.@ARCHIVE_EXT@%, \
- filenamemangle=s/(@ANY_VERSION@)/@PACKAGE@-$1.@ARCHIVE_EXT@/" \
- https://github.com/Xubuntu/@PACKAGE@/releases/ tag/@PACKAGE@-@ANY_VERSION@
+opts="pgpmode=auto,searchmode=plain" \
+  https://api.github.com/repos/Xubuntu/@PACKAGE@/releases?per_page=100 \
+  https://github.com/Xubuntu/@PACKAGE@/releases/download/[^/]+/@PACKAGE@-@ANY_VERSION@@ARCHIVE_EXT@
