@@ -1,3 +1,12 @@
+lightdm-gtk-greeter (2.0.9-1) UNRELEASED; urgency=medium
+
+  * d/watch updated to fix signature download
+  * New upstream version 2.0.9
+    - trim whitespace in username (Closes: #785237)
+  * d/control: replace pkg-config b-dep by pkgconf
+
+ -- Yves-Alexis Perez <corsac@debian.org>  Sun, 21 Apr 2024 12:41:51 +0200
+
 lightdm-gtk-greeter (2.0.8-3) unstable; urgency=medium
 
   [ Unit 193 ]
