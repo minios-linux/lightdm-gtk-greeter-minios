@@ -1107,6 +1107,12 @@ greeter_background_save_xroot(GreeterBackground* background)
     cairo_surface_destroy(surface);
 }
 
+gint
+greeter_background_get_active_monitor_number(GreeterBackground* background)
+{
+    return background->priv->active_monitor ? background->priv->active_monitor->number : -1;
+}
+
 const GdkRectangle*
 greeter_background_get_active_monitor_geometry(GreeterBackground* background)
 {

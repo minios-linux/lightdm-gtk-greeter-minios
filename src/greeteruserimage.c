@@ -18,10 +18,8 @@
 
 #include "greeterconfiguration.h"
 #include "greeteruserimage.h"
+#include "greeterscale.h"
 
-#define USER_IMAGE_SIZE 80
-
-#define LOGGED_IN_EMBLEM_SIZE 20
 #define LOGGED_IN_EMBLEM_ICON "emblem-default"
 
 #define VALUE_IS_ICON_PATH(v) (v[0] == '/')
@@ -31,6 +29,17 @@
 #define VALUE_ICON_NAME(v) (v + 1)
 
 
+/* Render SVG at destination size; never magnify a small bitmap. */
+static GdkPixbuf *
+load_avatar (const gchar *path, gint size, GError **error)
+{
+    gint width, height;
+    GdkPixbufFormat *format = gdk_pixbuf_get_file_info (path, &width, &height);
+    if (format && !gdk_pixbuf_format_is_scalable (format) && MAX (width, height) < size)
+        return gdk_pixbuf_new_from_file (path, error);
+    return gdk_pixbuf_new_from_file_at_scale (path, size, size, TRUE, error);
+}
+
 static GdkPixbuf *
 round_image (GdkPixbuf *pixbuf)
 {
@@ -39,7 +48,7 @@ round_image (GdkPixbuf *pixbuf)
     cairo_t *cr;
     gint size;
 
-    size = gdk_pixbuf_get_width (pixbuf);
+    size = MIN (gdk_pixbuf_get_width (pixbuf), gdk_pixbuf_get_height (pixbuf));
     surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, size, size);
     cr = cairo_create (surface);
 
@@ -48,7 +57,8 @@ round_image (GdkPixbuf *pixbuf)
     cairo_clip (cr);
     cairo_new_path (cr);
 
-    gdk_cairo_set_source_pixbuf (cr, pixbuf, 0, 0);
+    gdk_cairo_set_source_pixbuf (cr, pixbuf, (size - gdk_pixbuf_get_width (pixbuf))/2,
+                                (size - gdk_pixbuf_get_height (pixbuf))/2);
     cairo_paint (cr);
 
     dest = gdk_pixbuf_get_from_surface (surface, 0, 0, size, size);
@@ -64,10 +74,12 @@ logged_in_pixbuf (GdkPixbuf *pixbuf)
     GdkPixbuf *composite = NULL, *emblem = NULL;
     gint width, height;
     GError *error = NULL;
+    gint size = MAX (1, MIN (gdk_pixbuf_get_width (pixbuf), gdk_pixbuf_get_height (pixbuf)) / 4);
 
+    size = greeter_icon_pixels (LOGGED_IN_EMBLEM_ICON, size);
     emblem = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (),
                                        LOGGED_IN_EMBLEM_ICON,
-                                       LOGGED_IN_EMBLEM_SIZE,
+                                       size,
                                        GTK_ICON_LOOKUP_FORCE_SIZE,
                                        &error);
 
@@ -84,12 +96,8 @@ logged_in_pixbuf (GdkPixbuf *pixbuf)
     height = gdk_pixbuf_get_height (composite);
 
     gdk_pixbuf_composite (emblem, composite,
-                          width - LOGGED_IN_EMBLEM_SIZE,
-                          height - LOGGED_IN_EMBLEM_SIZE,
-                          LOGGED_IN_EMBLEM_SIZE,
-                          LOGGED_IN_EMBLEM_SIZE,
-                          width - LOGGED_IN_EMBLEM_SIZE,
-                          height - LOGGED_IN_EMBLEM_SIZE,
+                          width - size, height - size, size, size,
+                          width - size, height - size,
                           1.0,
                           1.0,
                           GDK_INTERP_BILINEAR,
@@ -101,7 +109,7 @@ logged_in_pixbuf (GdkPixbuf *pixbuf)
 }
 
 static GdkPixbuf *
-get_default_user_image_from_settings (void)
+get_default_user_image_from_settings (gint size)
 {
     GdkPixbuf *image = NULL;
     gchar *value = NULL;
@@ -113,11 +121,7 @@ get_default_user_image_from_settings (void)
 
     if (VALUE_IS_ICON_PATH(value))
     {
-        image = gdk_pixbuf_new_from_file_at_scale (VALUE_ICON_PATH(value),
-                                                   USER_IMAGE_SIZE,
-                                                   USER_IMAGE_SIZE,
-                                                   FALSE,
-                                                   &error);
+        image = load_avatar (VALUE_ICON_PATH(value), size, &error);
 
         if (!image)
         {
@@ -129,7 +133,7 @@ get_default_user_image_from_settings (void)
     {
         image = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (),
                                           VALUE_ICON_NAME(value),
-                                          USER_IMAGE_SIZE,
+                                          greeter_icon_pixels (VALUE_ICON_NAME (value), size),
                                           GTK_ICON_LOOKUP_FORCE_SIZE,
                                           &error);
 
@@ -146,20 +150,20 @@ get_default_user_image_from_settings (void)
 }
 
 static GdkPixbuf *
-get_default_user_image (void)
+get_default_user_image (gint size)
 {
     GdkPixbuf *temp_image = NULL, *image = NULL;
     GError *error = NULL;
 
     /* If a file is set by preferences, it must be prioritized. */
-    image = get_default_user_image_from_settings ();
+    image = get_default_user_image_from_settings (size);
 
     /* Fallback to avatar-default icon from theme */
     if (!image)
     {
         image = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (),
                                           "avatar-default",
-                                          USER_IMAGE_SIZE,
+                                          greeter_icon_pixels ("avatar-default", size),
                                           GTK_ICON_LOOKUP_FORCE_SIZE,
                                           &error);
 
@@ -175,7 +179,7 @@ get_default_user_image (void)
     {
         image = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (),
                                           "stock_person",
-                                          USER_IMAGE_SIZE,
+                                          greeter_icon_pixels ("stock_person", size),
                                           GTK_ICON_LOOKUP_FORCE_SIZE,
                                           &error);
 
@@ -190,7 +194,7 @@ get_default_user_image (void)
 }
 
 GdkPixbuf *
-greeter_get_user_image (const gchar *username)
+greeter_get_user_image (const gchar *username, gint size)
 {
     LightDMUser *user = NULL;
     GdkPixbuf *temp_image = NULL, *image = NULL;
@@ -207,11 +211,7 @@ greeter_get_user_image (const gchar *username)
         path = lightdm_user_get_image (user);
         if (path)
         {
-            image = gdk_pixbuf_new_from_file_at_scale (path,
-                                                       USER_IMAGE_SIZE,
-                                                       USER_IMAGE_SIZE,
-                                                       FALSE,
-                                                       &error);
+            image = load_avatar (path, size, &error);
             if (!image)
             {
                 g_debug ("Failed to load user image: %s", error->message);
@@ -224,7 +224,7 @@ greeter_get_user_image (const gchar *username)
     /* Fallback to default icon */
     if (!image)
     {
-        image = get_default_user_image ();
+        image = get_default_user_image (size);
     }
 
     if (image && config_get_bool (NULL, CONFIG_KEY_ROUND_USER_IMAGE, TRUE))
@@ -249,4 +249,3 @@ greeter_get_user_image (const gchar *username)
 
     return image;
 }
-

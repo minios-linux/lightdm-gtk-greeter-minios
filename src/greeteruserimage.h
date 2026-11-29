@@ -21,7 +21,7 @@
 
 G_BEGIN_DECLS
 
-GdkPixbuf *greeter_get_user_image (const gchar *username);
+GdkPixbuf *greeter_get_user_image (const gchar *username, gint size);
 
 G_END_DECLS
 

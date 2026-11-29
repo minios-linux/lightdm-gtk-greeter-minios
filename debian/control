@@ -1,28 +1,32 @@
-Source: lightdm-gtk-greeter
+Source: lightdm-gtk-greeter-minios
 Section: x11
 Priority: optional
-Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
-Uploaders: Yves-Alexis Perez <corsac@debian.org>
+Maintainer: crims0n <crims0n@minios.dev>
+XSBC-Original-Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
 Build-Depends: debhelper-compat (= 13),
                intltool,
                libgtk-3-dev,
                libayatana-indicator3-dev,
                liblightdm-gobject-dev,
-               pkgconf
+               pkgconf,
+               xvfb <!nocheck>,
+               xauth <!nocheck>
 Standards-Version: 4.6.2
 Homepage: https://github.com/Xubuntu/lightdm-gtk-greeter
 Vcs-Git: https://salsa.debian.org/xfce-extras-team/lightdm-gtk-greeter.git
 Vcs-Browser: https://salsa.debian.org/xfce-extras-team/lightdm-gtk-greeter
 
-Package: lightdm-gtk-greeter
-Provides: lightdm-greeter
+Package: lightdm-gtk-greeter-minios
+Provides: lightdm-greeter, lightdm-gtk-greeter (= ${binary:Version})
+Conflicts: lightdm-gtk-greeter
+Replaces: lightdm-gtk-greeter
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Recommends: desktop-base,
             adwaita-icon-theme,
             gnome-themes-extra,
             polkitd | policykit-1
-Description: simple display manager (GTK+ greeter)
- lightdm-gtk-greeter is greeter shell for the LightDM login manager. It uses
- the GTK+ toolkit and integrates well with desktop environment using that
- toolkit, like the Xfce desktop environment.
+Description: MiniOS GTK greeter for LightDM with native fractional sizing
+ This greeter sizes the login interface for the active monitor without
+ changing its video mode. It replaces the Debian GTK greeter at the same
+ executable, configuration and session paths.

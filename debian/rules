@@ -13,5 +13,13 @@ override_dh_auto_configure:
 override_dh_install:
 	dh_install debian/01_debian.conf usr/share/lightdm/lightdm-gtk-greeter.conf.d/
 
+override_dh_auto_test:
+	dh_auto_test
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Isrc debian/tests/native-scale.c src/greeterscale.c src/greetermenubar.c $$(pkg-config --cflags --libs gtk+-3.0) -lm -o debian/native-scale-test
+	NO_AT_BRIDGE=1 xvfb-run -a debian/native-scale-test
+
+execute_after_dh_auto_clean:
+	rm -f debian/native-scale-test
+
 %:
 	dh $@

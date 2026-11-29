@@ -1,0 +1,2 @@
+# not really used directly by users
+lightdm-gtk-greeter-minios: no-manual-page [usr/sbin/lightdm-gtk-greeter]

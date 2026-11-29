@@ -23,6 +23,8 @@
 #endif
 
 #include <glib-unix.h>
+#include "greeterscale.h"
+#include "greeterdeprecated.h"
 
 #include <locale.h>
 #include <gdk/gdkx.h>
@@ -91,6 +93,8 @@ static GtkWidget    *screen_overlay_child;
 /* Login window */
 static GtkWidget    *login_window;
 static GtkImage     *user_image;
+static gint ui_percent = 100, scale_choice = -1, base_dpi, base_cursor;
+static gchar *avatar_user;
 static GtkComboBox  *user_combo;
 static GtkEntry     *username_entry, *password_entry;
 static GtkLabel     *message_label;
@@ -550,6 +554,8 @@ show_power_prompt (const gchar *action, const gchar* icon, const gchar* title, c
     gtk_label_set_label (power_title, title);
     gtk_label_set_markup (power_text, message);
     gtk_image_set_from_icon_name (power_icon, icon, GTK_ICON_SIZE_DIALOG);
+    if (scale_choice >= 0)
+        greeter_size_image (power_icon, 48 * ui_percent / 100);
 
     g_free (button_name);
     g_free (dialog_name);
@@ -801,9 +807,64 @@ set_user_image (const gchar *username)
     if (!gtk_widget_get_visible (GTK_WIDGET (user_image)))
         return;
 
-    image = greeter_get_user_image (username);
+    /* Remember the displayed avatar, not the text of the PAM prompt. */
+    if (username != avatar_user) {
+        g_free (avatar_user);
+        avatar_user = g_strdup (username);
+    }
+    image = greeter_get_user_image (avatar_user, 80 * ui_percent / 100);
     gtk_image_set_from_pixbuf (GTK_IMAGE (user_image), image);
-    g_object_unref (image);
+    g_clear_object (&image);
+}
+
+static void
+update_native_scale (GreeterBackground *background, GtkBuilder *builder)
+{
+    gint n = greeter_background_get_active_monitor_number (background);
+    GdkDisplay *display = gdk_display_get_default ();
+    GdkMonitor *m = n >= 0 ? gdk_display_get_monitor (display, n) : NULL;
+    if (!m)
+        return;
+    GdkRectangle r;
+    gdk_monitor_get_geometry (m, &r);
+    gchar *plug = greeter_screen_get_monitor_plug_name (gdk_screen_get_default (), n);
+    gint percent = scale_choice ? scale_choice :
+        greeter_auto_percent (r.width, r.height, gdk_monitor_get_width_mm (m),
+                              gdk_monitor_get_height_mm (m), plug);
+    g_free (plug);
+    static gboolean initialized;
+    if (initialized && percent == ui_percent)
+        return;
+    initialized = TRUE;
+    ui_percent = percent;
+    g_object_set (gtk_settings_get_default (),
+                  "gtk-xft-dpi", base_dpi * 1024 * percent / 100,
+                  "gtk-cursor-theme-size", (base_cursor * percent + 50) / 100, NULL);
+    greeter_scale_widgets (builder, panel_window, percent);
+    /* Greybird's greeter stylesheet specifies these in fixed pixels. Keep
+     * hairlines at one device pixel; change dimensions, never CSS transforms. */
+    static GtkCssProvider *metrics_css;
+    if (!metrics_css) {
+        metrics_css = gtk_css_provider_new ();
+        gtk_style_context_add_provider_for_screen (gdk_screen_get_default (),
+            GTK_STYLE_PROVIDER (metrics_css), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+    }
+    gchar *theme = NULL;
+    g_object_get (gtk_settings_get_default (), "gtk-theme-name", &theme, NULL);
+    gchar *css = percent > 100 && theme && g_str_has_prefix (theme, "Greybird") ?
+        g_strdup_printf ("#login_window button, #shutdown_dialog button, #restart_dialog button "
+                         "{padding:%dpx %dpx;} #login_window combobox button.combo {padding:0;} "
+                         "#login_window #user_combobox {font-size:%dpx;} "
+                         "#content_frame {padding-bottom:%dpx;} #buttonbox_frame {padding-top:%dpx;} "
+                         "#login_window #user_image {padding:%dpx;}",
+                         (3*percent+50)/100, (15*percent+50)/100, (18*percent+50)/100,
+                         (14*percent+50)/100, (20*percent+50)/100, (3*percent+50)/100) : NULL;
+    gtk_css_provider_load_from_data (metrics_css, css ? css : "", -1, NULL);
+    g_free (css);
+    g_free (theme);
+    greeter_size_image (power_icon, 48 * percent / 100);
+    set_user_image (avatar_user);
+    g_debug ("Greeter native scale: monitor %d, %d%%", n, percent);
 }
 
 /* MenuCommand */
@@ -1054,6 +1115,8 @@ set_session (const gchar *session)
                         gtk_image_set_from_icon_name (GTK_IMAGE (session_badge), icon_name, GTK_ICON_SIZE_MENU);
                     else
                         gtk_image_set_from_icon_name (GTK_IMAGE (session_badge), "document-properties-symbolic", GTK_ICON_SIZE_MENU);
+                    if (scale_choice >= 0)
+                        greeter_size_image (GTK_IMAGE (session_badge), 16 * ui_percent / 100);
                     g_free (icon_name);
                     break;
                 }
@@ -2934,6 +2997,21 @@ main (int argc, char **argv)
 
     config_init ();
 
+    /* Fix toolkit coordinates at physical pixels only when managing the UI.
+     * An explicit toolkit scale or ui-scale=off retains upstream GTK policy. */
+    value = config_get_string (NULL, "ui-scale", "auto");
+    if (!g_getenv ("GDK_SCALE")) {
+        const gchar *choices[] = { "100", "125", "150", "175", "200" };
+        if (g_str_equal (value, "auto"))
+            scale_choice = 0;
+        for (guint i = 0; i < G_N_ELEMENTS (choices); i++)
+            if (g_str_equal (value, choices[i]))
+                scale_choice = 100 + 25 * i;
+        if (scale_choice >= 0)
+            g_setenv ("GDK_SCALE", "1", FALSE);
+    }
+    g_free (value);
+
     if (config_get_bool (NULL, CONFIG_KEY_DEBUGGING, FALSE))
         g_log_set_default_handler (debug_log_handler, NULL);
 
@@ -3365,6 +3443,12 @@ main (int argc, char **argv)
     greeter_background_add_accel_group (greeter_background, GTK_ACCEL_GROUP (gtk_builder_get_object (builder, "a11y_accelgroup")));
     greeter_background_add_accel_group (greeter_background, GTK_ACCEL_GROUP (gtk_builder_get_object (builder, "power_accelgroup")));
 
+    if (scale_choice >= 0) {
+        base_dpi = CLAMP (config_get_int (NULL, CONFIG_KEY_DPI, 96), 48, 384);
+        base_cursor = CLAMP (config_get_int (NULL, CONFIG_KEY_CURSOR_THEME_SIZE, 24), 1, 256);
+        g_signal_connect (greeter_background, "active-monitor-changed",
+                          G_CALLBACK (update_native_scale), builder);
+    }
     greeter_background_connect (greeter_background, gdk_screen_get_default ());
 
     if (lightdm_greeter_get_hide_users_hint (greeter))

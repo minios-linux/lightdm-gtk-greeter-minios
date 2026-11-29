@@ -63,6 +63,7 @@ void greeter_background_set_custom_background       (GreeterBackground* backgrou
                                                      const gchar* path);
 void greeter_background_save_xroot                  (GreeterBackground* background);
 const GdkRectangle* greeter_background_get_active_monitor_geometry(GreeterBackground* background);
+gint greeter_background_get_active_monitor_number(GreeterBackground* background);
 void greeter_background_add_accel_group             (GreeterBackground* background,
                                                      GtkAccelGroup* group);
 

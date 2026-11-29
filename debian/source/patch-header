@@ -1,0 +1,3 @@
+Description: Render the MiniOS login interface at native device resolution
+ Adapt text, widgets and icon sizes to the monitor hosting the login form.
+Forwarded: no
